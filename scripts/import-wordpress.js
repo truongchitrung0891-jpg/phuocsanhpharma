@@ -153,6 +153,77 @@ function sanitize(html) {
     .trim();
 }
 
+// ---------- Tách mục "Đối tượng sử dụng" và "Hướng dẫn sử dụng" ----------
+const foldVi = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, 'd').toLowerCase();
+
+/** Chia HTML đã làm sạch thành các khối cấp cao nhất (p, h2, ul, table…). */
+function topBlocks(html) {
+  const blocks = [];
+  const re = /<(\/?)(p|h[2-4]|ul|ol|table|blockquote|hr)\b[^>]*>/gi;
+  let depth = 0, start = 0, m;
+  while ((m = re.exec(html))) {
+    const tag = m[2].toLowerCase();
+    if (tag === 'hr') { if (depth === 0) blocks.push({ tag: 'hr', html: m[0] }); continue; }
+    if (!m[1]) { if (depth === 0) start = m.index; depth++; }
+    else if (depth > 0 && --depth === 0) {
+      const open = html.slice(start).match(/^<([a-z0-9]+)/i)[1].toLowerCase();
+      blocks.push({ tag: open, html: html.slice(start, m.index + m[0].length) });
+    }
+  }
+  return blocks;
+}
+
+/** Tiêu đề: thẻ h2–h4, hoặc đoạn ngắn chỉ gồm chữ đậm/nghiêng. */
+function headingText(b) {
+  if (/^h[2-4]$/.test(b.tag)) return text(b.html);
+  if (b.tag !== 'p') return null;
+  const all = text(b.html);
+  const marked = text((b.html.match(/<(strong|b|em)>[\s\S]*?<\/\1>/g) || []).join(' '));
+  if (!marked || all.length > 80) return null;
+  return all.replace(marked, '').replace(/[\s:.\-–]/g, '') === '' ? all : null;
+}
+
+const AUDIENCE = /^doi tuong/;
+const USAGE = /^(huong dan su dung|cach dung|lieu dung)/;
+const OTHER = /^(cong dung|chu tri|chong ch|luu y|uu diem|dac diem|thanh phan|quy cach|hinh thuc|dang bao che|thong tin|lien he|moi chi tiet|thong diep|bao quan|loi khuyen|cong ty|hanh dong|gioi thieu|co che)/;
+
+/** "TRẺ EM DƯỚI 5 TUỔI" -> "Trẻ em dưới 5 tuổi" cho đoạn/mục viết hoa toàn bộ. */
+function calmCaps(html) {
+  return html.replace(/(<(?:p|li|h[2-4])>)([\s\S]*?)(<\/(?:p|li|h[2-4])>)/g, (all, open, inner, close) => {
+    const t = text(inner);
+    if (!/[A-ZÀ-Ỹ]/.test(t) || t !== t.toUpperCase()) return all;
+    let first = true;
+    const lowered = inner.replace(/(^|>)([^<]+)/g, (m, gt, s) => {
+      let out = s.toLowerCase();
+      if (first && /\S/.test(out)) { out = out.replace(/\S/, (c) => c.toUpperCase()); first = false; }
+      return gt + out;
+    });
+    return open + lowered.replace(/\b(gmp|who|gsp|glp)\b/gi, (x) => x.toUpperCase()) + close;
+  });
+}
+
+function extractSections(html) {
+  const sections = { audience: [], usage: [] };
+  let current = null;
+  for (const b of topBlocks(html)) {
+    if (b.tag === 'hr') continue;
+    const h = headingText(b);
+    const key = h && foldVi(h).replace(/^[^a-z]+/, '');
+    if (key && AUDIENCE.test(key)) { current = { title: h.replace(/[:\s]+$/, ''), body: [] }; sections.audience.push(current); continue; }
+    if (key && USAGE.test(key)) { current = { title: h.replace(/[:\s]+$/, ''), body: [] }; sections.usage.push(current); continue; }
+    if (key && (OTHER.test(key) || /^h[2-4]$/.test(b.tag))) { current = null; continue; }
+    if (current) current.body.push(b.html);
+  }
+  const render = (list, sub) => calmCaps(list
+    .filter((s) => s.body.length)
+    .map((s) => (sub ? `<h3>${calmCaps(`<h3>${s.title}</h3>`).slice(4, -5)}</h3>\n` : '') + s.body.join('\n'))
+    .join('\n'));
+  return {
+    audience: render(sections.audience, false),
+    usage: render(sections.usage, sections.usage.filter((s) => s.body.length).length > 1),
+  };
+}
+
 const text = (html) => (html || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 
 /** "TRÀO NGƯỢC DẠ DÀY , ÓI NÔN" -> "Trào ngược dạ dày, ói nôn" */
@@ -208,6 +279,8 @@ const products = posts
       .map((r) => cats.find((c) => c.ttid === r.term_taxonomy_id))
       .find(Boolean);
     const thumb = posts.find((x) => x.ID === metaOf(p.ID, '_thumbnail_id'));
+    // Trang sản phẩm chỉ hiện "Đối tượng sử dụng" và "Hướng dẫn sử dụng", bỏ phần giới thiệu.
+    const { audience, usage } = extractSections(sanitize(p.post_content));
     return {
       id,
       slug: p.post_name,
@@ -218,7 +291,8 @@ const products = posts
       summary: sentence(p.post_excerpt) || SUMMARY_FALLBACK[id] || '',
       image: `/images/san-pham/${p.post_name}.jpg`,
       oldImageUrl: thumb ? thumb.guid : null,
-      content: sanitize(p.post_content),
+      audience,
+      usage,
       updated: p.post_modified.slice(0, 10),
     };
   });
