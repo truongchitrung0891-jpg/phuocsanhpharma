@@ -1,0 +1,49 @@
+<%- include('partials/head') %>
+<section class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span aria-hidden="true">/</span><% if (activeCategory) { %><a href="/san-pham/">Sản phẩm</a><span aria-hidden="true">/</span><span aria-current="page"><%= activeCategory.name %></span><% } else { %><span aria-current="page">Sản phẩm</span><% } %></nav>
+    <h1 class="page-head__title"><%= activeCategory ? activeCategory.name : 'Sản phẩm Thùng Đỏ' %></h1>
+    <p class="page-head__lead">Thuốc y học cổ truyền của Phước Sanh, sản xuất tại nhà máy đạt chuẩn GMP-WHO ở Đức Hòa, Long An.</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="wrap">
+    <div class="filters" data-filters>
+      <nav class="tabs" aria-label="Dạng bào chế">
+        <a href="/san-pham/"<%- !activeCategory ? ' aria-current="page"' : '' %>>Tất cả</a>
+        <% categories.forEach((c) => { %>
+          <a href="/danh-muc-san-pham/<%= c.slug %>/"<%- activeCategory && activeCategory.slug === c.slug ? ' aria-current="page"' : '' %>><%= c.name %></a>
+        <% }) %>
+      </nav>
+
+      <div class="search">
+        <label for="tim-kiem">Tìm theo tên thuốc hoặc triệu chứng</label>
+        <div class="search__box">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="tim-kiem" type="search" name="q" placeholder="Ví dụ: xoang, dạ dày, ho" autocomplete="off" data-search-input>
+        </div>
+      </div>
+
+      <fieldset class="chips">
+        <legend>Nhu cầu</legend>
+        <button type="button" class="chip" data-concern="" aria-pressed="true">Tất cả</button>
+        <% concerns.forEach((c) => { %>
+          <button type="button" class="chip" data-concern="<%= c.slug %>" aria-pressed="false"><%= c.name %></button>
+        <% }) %>
+      </fieldset>
+    </div>
+
+    <p class="result-count" aria-live="polite" data-count><%= list.length %> sản phẩm</p>
+    <ul class="grid" data-grid>
+      <% list.forEach((p) => { %><%- include('partials/product-card', { p }) %><% }) %>
+    </ul>
+    <div class="empty" data-empty hidden>
+      <h2>Chưa thấy sản phẩm phù hợp</h2>
+      <p>Thử từ khóa ngắn hơn, chọn "Tất cả", hoặc gọi <a href="<%= contact.tel %>"><%= contact.telLabel %></a> để được tư vấn đúng sản phẩm.</p>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/order-band') %>
+<%- include('partials/foot') %>

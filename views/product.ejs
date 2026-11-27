@@ -1,0 +1,61 @@
+<%- include('partials/head') %>
+<article class="product">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Đường dẫn">
+      <a href="/">Trang chủ</a><span aria-hidden="true">/</span>
+      <a href="/san-pham/">Sản phẩm</a><span aria-hidden="true">/</span>
+      <a href="/danh-muc-san-pham/<%= product.category %>/"><%= product.categoryName %></a><span aria-hidden="true">/</span>
+      <span aria-current="page"><%= product.name %></span>
+    </nav>
+
+    <div class="product__top">
+      <div class="product__art"><%- include('partials/product-art', { p: product, eager: true }) %></div>
+      <div class="product__info">
+        <p class="product__kind"><%= product.categoryName %></p>
+        <h1 class="product__name"><%= product.name %></h1>
+        <p class="product__summary"><%= product.summary %></p>
+        <ul class="product__facts">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg>Bào chế từ dược liệu</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Sản xuất tại nhà máy đạt chuẩn GMP-WHO</li>
+        </ul>
+        <div class="order-box">
+          <p class="order-box__title">Đặt mua <%= product.name %></p>
+          <a class="btn btn--red btn--lg btn--block" href="<%= contact.tel %>"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Gọi <%= contact.telLabel %></a>
+          <div class="order-box__row">
+            <a class="btn btn--line" href="<%= contact.zalo %>" rel="noopener" target="_blank"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>Zalo</a>
+            <a class="btn btn--line" href="<%= contact.messenger %>" rel="noopener" target="_blank"><svg class="icon" aria-hidden="true"><use href="#i-messenger"/></svg>Messenger</a>
+          </div>
+          <p class="order-box__note">Nhắn tên sản phẩm và số lượng, Phước Sanh sẽ gọi lại xác nhận và báo giá.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="product__content">
+      <h2 class="section__title">Thông tin sản phẩm</h2>
+      <div class="prose"><%- product.content %></div>
+      <p class="caution">Đọc kỹ hướng dẫn sử dụng trước khi dùng. Phụ nữ có thai, cho con bú và trẻ nhỏ cần hỏi ý kiến thầy thuốc.</p>
+    </div>
+  </div>
+</article>
+
+<section class="section section--tint" aria-labelledby="lien-quan">
+  <div class="wrap">
+    <h2 class="section__title" id="lien-quan">Sản phẩm liên quan</h2>
+    <ul class="grid">
+      <% relatedProducts.forEach((p) => { %><%- include('partials/product-card', { p }) %><% }) %>
+    </ul>
+  </div>
+</section>
+
+<script type="application/ld+json"><%- JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: product.name,
+  description: product.summary,
+  category: product.categoryName,
+  brand: { '@type': 'Brand', name: 'Thùng Đỏ' },
+  manufacturer: { '@type': 'Organization', name: company.name },
+  url: canonical,
+  ...(product.image ? { image: company.siteUrl + product.image } : {}),
+}).replace(/</g, '\\u003c') %></script>
+<%- include('partials/foot') %>

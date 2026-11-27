@@ -1,0 +1,126 @@
+<%- include('partials/head') %>
+<%
+  // Tủ thuốc: mỗi ngăn một sản phẩm (bỏ trùng tên giữa các dạng bào chế).
+  const seen = new Set();
+  const drawers = products.filter((p) => !seen.has(p.name) && seen.add(p.name)).slice(0, 12);
+%>
+
+<%# 1. Banner %>
+<section class="hero<%= heroImage ? ' hero--photo' : '' %>"<%- heroImage ? ` style="--hero-img:url('${heroImage}')"` : '' %>>
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="hero__kicker">Phước Sanh Đường, từ năm <%= company.since %></p>
+      <h1 class="hero__title">Thuốc y học cổ truyền <span class="hero__title-line">nhãn hiệu Thùng Đỏ</span></h1>
+      <p class="hero__lead">Từ nhà thuốc bắt mạch kê toa ở Đức Hòa đến nhà máy đầu tiên của Long An đạt chuẩn GMP-WHO.</p>
+      <div class="hero__actions">
+        <a class="btn btn--red btn--lg" href="/san-pham/">Xem sản phẩm</a>
+        <a class="btn btn--line btn--lg" href="<%= contact.tel %>">
+          <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+          <%= contact.telLabel %>
+        </a>
+      </div>
+    </div>
+    <% if (!heroImage) { %>
+    <nav class="cabinet" aria-label="Tủ thuốc: chọn nhanh một sản phẩm">
+      <div class="cabinet__crown"><span><%= company.slogan %></span></div>
+      <ul class="cabinet__drawers">
+        <% drawers.forEach((p) => { %>
+          <li>
+            <a class="drawer" href="/san-pham/<%= p.slug %>/">
+              <span class="drawer__label"><%= p.name %></span>
+              <span class="drawer__ring" aria-hidden="true"></span>
+            </a>
+          </li>
+        <% }) %>
+      </ul>
+    </nav>
+    <% } %>
+  </div>
+</section>
+
+<%# 2. Con số %>
+<section class="stats" aria-label="Phước Sanh qua những con số">
+  <ul class="wrap stats__row">
+    <li><svg class="stats__icon" aria-hidden="true"><use href="#i-house"/></svg><span class="stats__value">Từ 1952</span><span class="stats__label">Khởi nguồn từ nhà thuốc Phước Sanh Đường</span></li>
+    <li><svg class="stats__icon" aria-hidden="true"><use href="#i-cert"/></svg><span class="stats__value">GMP-WHO</span><span class="stats__label">Nhà máy dược đầu tiên của Long An đạt chuẩn</span></li>
+    <li><svg class="stats__icon" aria-hidden="true"><use href="#i-capsule"/></svg><span class="stats__value"><%= products.length %> sản phẩm</span><span class="stats__label">Viên nang, viên hoàn, thuốc nước</span></li>
+    <li><svg class="stats__icon" aria-hidden="true"><use href="#i-factory"/></svg><span class="stats__value">Đức Hòa</span><span class="stats__label">Nhà máy và trụ sở tại Long An</span></li>
+  </ul>
+</section>
+
+<%# 3. Kết hợp: bài thuốc gia truyền & nhà máy GMP %>
+<section class="feature">
+  <div class="wrap feature__grid">
+    <div class="feature__text">
+      <p class="feature__kicker">Kết hợp giữa</p>
+      <h2 class="feature__title">Bài thuốc gia truyền &amp; nhà máy đạt chuẩn GMP-WHO</h2>
+      <p>Năm 1952, lương y Trương Văn Sở mở nhà thuốc Phước Sanh Đường, bắt mạch kê toa và làm cao đơn hoàn tán cho bà con làng Đức Hòa. Ngày nay, những bài thuốc ấy được bào chế từ dược liệu tại nhà máy đạt chuẩn GMP-WHO, GSP, GLP do Bộ Y tế chứng nhận.</p>
+      <a class="link-more" href="/gioi-thieu/">Câu chuyện Phước Sanh<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <ol class="timeline">
+      <% company.history.forEach((h) => { %>
+        <li><span class="timeline__year"><%= h.year %></span><span class="timeline__title"><%= h.title %></span></li>
+      <% }) %>
+    </ol>
+  </div>
+</section>
+
+<%# 4. Tìm theo nhu cầu %>
+<section class="section section--tint" aria-labelledby="nhu-cau">
+  <div class="wrap">
+    <div class="section__head section__head--center">
+      <h2 class="section__title" id="nhu-cau">Tìm thuốc theo nhu cầu</h2>
+      <p>Chọn vấn đề sức khỏe để xem các sản phẩm phù hợp.</p>
+    </div>
+    <ul class="concerns">
+      <% concerns.forEach((c) => { const n = products.filter((p) => p.concerns.includes(c.slug)).length; %>
+        <li><a class="concern" href="/san-pham/?nhom=<%= c.slug %>"><span><%= c.name %></span><span class="concern__count"><%= n %> sản phẩm</span></a></li>
+      <% }) %>
+    </ul>
+  </div>
+</section>
+
+<%# 5. Bảo chứng chất lượng %>
+<section class="section quality" aria-labelledby="chat-luong">
+  <div class="wrap wrap--narrow quality__inner">
+    <h2 class="section__title" id="chat-luong">Bảo chứng chất lượng</h2>
+    <p><%= company.qualityPolicy %></p>
+  </div>
+  <ul class="wrap badges">
+    <li class="badge"><span class="badge__mark">GMP</span><span class="badge__name">Thực hành tốt sản xuất thuốc</span><span class="badge__note">Tiêu chuẩn WHO</span></li>
+    <li class="badge"><span class="badge__mark">GSP</span><span class="badge__name">Thực hành tốt bảo quản thuốc</span><span class="badge__note">Bộ Y tế chứng nhận</span></li>
+    <li class="badge"><span class="badge__mark">GLP</span><span class="badge__name">Thực hành tốt phòng kiểm nghiệm</span><span class="badge__note">Bộ Y tế chứng nhận</span></li>
+    <li class="badge"><span class="badge__mark">584</span><span class="badge__name">Giấy chứng nhận số 584/GCN-QLD</span><span class="badge__note">Cấp ngày 02/11/2015</span></li>
+  </ul>
+</section>
+
+<%# 6. Sản phẩm %>
+<section class="section section--tint" aria-labelledby="san-pham-noi-bat">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 class="section__title" id="san-pham-noi-bat">Tất cả sản phẩm</h2>
+      <a class="link-more" href="/san-pham/">Xem tất cả<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <ul class="grid">
+      <% featured.forEach((p) => { %><%- include('partials/product-card', { p }) %><% }) %>
+    </ul>
+  </div>
+</section>
+
+<%# 7. Tin tức %>
+<% if (news.length) { %>
+<section class="section" aria-labelledby="tin-moi">
+  <div class="wrap">
+    <div class="section__head">
+      <h2 class="section__title" id="tin-moi">Tin tức</h2>
+      <a class="link-more" href="/tin-tuc/">Xem tất cả<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <ul class="news-list">
+      <% news.slice(0, 3).forEach((n) => { %><%- include('partials/news-item', { n }) %><% }) %>
+    </ul>
+  </div>
+</section>
+<% } %>
+
+<%- include('partials/order-band') %>
+<%- include('partials/foot') %>

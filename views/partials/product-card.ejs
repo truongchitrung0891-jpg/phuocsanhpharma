@@ -1,0 +1,11 @@
+<li class="card" data-search="<%= fold([p.name, p.originalTitle, p.summary, p.categoryName].join(' ')) %>" data-concerns="<%= p.concerns.join(' ') %>">
+  <a class="card__link" href="/san-pham/<%= p.slug %>/">
+    <div class="card__art"><%- include('product-art', { p }) %></div>
+    <div class="card__body">
+      <p class="card__kind"><%= p.categoryName %></p>
+      <h3 class="card__name"><%= p.name %></h3>
+      <p class="card__summary"><%= p.summary %></p>
+      <span class="card__more">Xem thêm</span>
+    </div>
+  </a>
+</li>

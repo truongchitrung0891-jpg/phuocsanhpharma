@@ -1,0 +1,47 @@
+<div class="topbar">
+  <div class="wrap topbar__row">
+    <p class="topbar__slogan"><%= company.slogan %></p>
+    <ul class="topbar__links">
+      <li><a href="<%= contact.tel %>">Hotline đặt hàng: <strong><%= contact.telLabel %></strong></a></li>
+      <li><a href="<%= contact.zalo %>" rel="noopener" target="_blank">Zalo</a></li>
+      <li><a href="<%= contact.facebook %>" rel="noopener" target="_blank">Facebook</a></li>
+    </ul>
+  </div>
+</div>
+<header class="masthead">
+  <div class="wrap masthead__row">
+    <a class="brand" href="/" aria-label="<%= company.shortName %>, nhãn hiệu Thùng Đỏ – về trang chủ">
+      <%- include('seal') %>
+      <span class="brand__text">
+        <span class="brand__name"><%= company.shortName %></span>
+        <span class="brand__sub">Thuốc y học cổ truyền</span>
+      </span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-chinh">
+      <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+      <span>Menu</span>
+    </button>
+    <nav class="nav" id="menu-chinh" aria-label="Menu chính">
+      <ul>
+        <% nav.forEach((item) => {
+             const current = item.href === '/' ? path === '/' : path.startsWith(item.href) || (item.href === '/san-pham/' && path.startsWith('/danh-muc-san-pham/'));
+             const isProducts = item.href === '/san-pham/';
+        %>
+          <li class="<%= isProducts ? 'has-sub' : '' %>">
+            <a href="<%= item.href %>"<%- current ? ' aria-current="page"' : '' %>><%= item.label %><% if (isProducts) { %><svg class="icon nav__caret" aria-hidden="true"><use href="#i-chevron"/></svg><% } %></a>
+            <% if (isProducts) { %>
+              <ul class="sub">
+                <% categories.forEach((c) => { %><li><a href="/danh-muc-san-pham/<%= c.slug %>/"><%= c.name %></a></li><% }) %>
+                <li><a href="/san-pham/">Tất cả sản phẩm</a></li>
+              </ul>
+            <% } %>
+          </li>
+        <% }) %>
+      </ul>
+    </nav>
+    <a class="btn btn--red masthead__call" href="<%= contact.tel %>">Đặt hàng</a>
+    <a class="search-btn" href="/san-pham/#tim-kiem" aria-label="Tìm sản phẩm">
+      <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+    </a>
+  </div>
+</header>

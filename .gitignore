@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.env
+.env.*
+*.log
+
+# Bản sao lưu database chứa dữ liệu khách hàng – không bao giờ đưa lên GitHub
+*.sql
+*.sql.gz
+*.zip
+
+# Cấu hình máy cá nhân
+.claude/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini

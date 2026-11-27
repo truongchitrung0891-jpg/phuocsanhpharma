@@ -1,0 +1,252 @@
+#!/usr/bin/env node
+/**
+ * Nhập dữ liệu từ bản sao lưu WordPress cũ (mysqldump .sql hoặc .sql.gz)
+ * sang các file JSON trong thư mục data/.
+ *
+ *   node scripts/import-wordpress.js path/to/phuocsanhpha.sql.gz
+ *
+ * Chỉ đọc sản phẩm, danh mục, bài viết và trang Giới thiệu.
+ * Không đọc tài khoản người dùng hay đơn hàng.
+ * KHÔNG đưa file .sql vào git: nó chứa dữ liệu cá nhân của khách hàng.
+ */
+const fs = require('fs');
+const path = require('path');
+const zlib = require('zlib');
+
+const file = process.argv[2];
+if (!file) {
+  console.error('Cách dùng: node scripts/import-wordpress.js <file.sql|file.sql.gz>');
+  process.exit(1);
+}
+const raw = fs.readFileSync(file);
+const sql = (file.endsWith('.gz') ? zlib.gunzipSync(raw) : raw).toString('utf8');
+const OUT = path.join(__dirname, '..', 'data');
+
+// ---------- Đọc bảng từ mysqldump ----------
+function columns(table) {
+  const m = sql.match(new RegExp('CREATE TABLE `' + table + '` \\(([\\s\\S]*?)\\n\\)'));
+  if (!m) throw new Error('Không tìm thấy bảng ' + table);
+  return [...m[1].matchAll(/^\s+`([^`]+)`/gm)].map((x) => x[1]);
+}
+function parseValues(s, i) {
+  const rows = [];
+  let row = [], cur = '', inStr = false, started = false;
+  for (; i < s.length; i++) {
+    const c = s[i];
+    if (inStr) {
+      if (c === '\\') {
+        const n = s[++i];
+        cur += ({ n: '\n', r: '\r', t: '\t', 0: '\0' })[n] ?? n;
+      } else if (c === "'") inStr = false;
+      else cur += c;
+      continue;
+    }
+    if (c === "'") { inStr = true; started = true; }
+    else if (c === '(' && !started) started = true;
+    else if (c === ',') { if (started) { row.push(cur === 'NULL' ? null : cur); cur = ''; } }
+    else if (c === ')') { row.push(cur === 'NULL' ? null : cur); rows.push(row); row = []; cur = ''; started = false; }
+    else if (c === ';' && !started) break;
+    else if (started && !/\s/.test(c)) cur += c;
+  }
+  return rows;
+}
+function table(name) {
+  const cols = columns(name);
+  const out = [];
+  const re = new RegExp('INSERT INTO `' + name + '` VALUES ', 'g');
+  let m;
+  while ((m = re.exec(sql))) {
+    for (const r of parseValues(sql, m.index + m[0].length)) {
+      out.push(Object.fromEntries(cols.map((c, k) => [c, r[k]])));
+    }
+  }
+  return out;
+}
+
+const posts = table('wp_posts');
+const meta = table('wp_postmeta');
+const terms = table('wp_terms');
+const taxonomy = table('wp_term_taxonomy');
+const rel = table('wp_term_relationships');
+
+const metaOf = (id, key) => (meta.find((m) => m.post_id === id && m.meta_key === key) || {}).meta_value;
+
+// ---------- Làm sạch HTML ----------
+const BLOCK_TAGS = new Set(['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'ul', 'ol', 'li', 'table', 'tbody', 'thead', 'tr', 'td', 'th', 'hr', 'div', 'section', 'address', 'blockquote', 'iframe']);
+// Thẻ chứa chữ: bên trong không cần bọc <p> nữa.
+const TEXT_CONTAINERS = new Set(['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'li', 'td', 'th', 'blockquote', 'address']);
+
+/**
+ * Tương đương wpautop của WordPress: chữ nằm ngoài thẻ khối được bọc <p>,
+ * dòng trống tách đoạn, xuống dòng đơn thành <br>.
+ */
+function autop(html) {
+  const tokens = html.replace(/\r/g, '').split(/(<[^>]+>)/);
+  const out = [];
+  let buf = '';
+  let depth = 0;
+  const flush = () => {
+    const t = buf.replace(/^(\s|<br\s*\/?>)+|(\s|<br\s*\/?>)+$/g, '');
+    if (text(t)) out.push(`<p>${t}</p>`);
+    buf = '';
+  };
+  for (const tok of tokens) {
+    if (!tok) continue;
+    const m = tok.match(/^<(\/?)([a-z0-9]+)/i);
+    const tag = m && m[2].toLowerCase();
+    if (tag && BLOCK_TAGS.has(tag)) {
+      if (depth === 0) flush();
+      if (TEXT_CONTAINERS.has(tag)) {
+        if (m[1]) { if (depth > 0) { depth--; out.push(tok); } }
+        else if (tag === 'p' && depth > 0) { /* <p> lồng nhau: bỏ */ }
+        else { depth++; out.push(tok); }
+      } else out.push(tok);
+      continue;
+    }
+    if (depth > 0) { out.push(tag ? tok : tok.replace(/\s*\n\s*/g, ' ')); continue; }
+    if (tag) { buf += tok; continue; }
+    const parts = tok.split(/\n\s*\n/);
+    parts.forEach((part, i) => {
+      if (i > 0) flush();
+      buf += part.replace(/\s*\n\s*/g, '<br>');
+    });
+  }
+  flush();
+  return out
+    .join('')
+    .replace(/(<\/(?:p|h\d|li|ul|ol|table|tbody|thead|tr|td|th|blockquote)>|<hr\s*\/?>|<(?:ul|ol|table|tbody|thead|tr)>)/gi, '$1\n');
+}
+
+const ALLOWED = new Set(['h2', 'h3', 'h4', 'p', 'strong', 'b', 'em', 'i', 'ul', 'ol', 'li', 'table', 'thead', 'tbody', 'tr', 'td', 'th', 'br', 'hr', 'sup', 'blockquote', 'a', 'iframe']);
+
+function sanitize(html) {
+  let h = autop(html)
+    .replace(/\[[a-z_]+[^\]]*\]/gi, '') // shortcode của theme cũ
+    .replace(/\p{Extended_Pictographic}️?\s?/gu, '') // emoji trang trí
+    .replace(/&nbsp;/g, ' ')
+    .replace(/<(\/?)h1\b/gi, '<$1h2')
+    .replace(/<(\/?)address\b/gi, '<$1p');
+  h = h.replace(/<(\/?)([a-z0-9]+)([^>]*)>/gi, (all, slash, tag, attrs) => {
+    tag = tag.toLowerCase();
+    if (!ALLOWED.has(tag)) return '';
+    if (slash) return `</${tag}>`;
+    if (tag === 'a') {
+      const href = (attrs.match(/href\s*=\s*"([^"]*)"/i) || [])[1] || '';
+      if (!/^(https?:|\/|#|tel:|mailto:)/i.test(href)) return '<a>';
+      const local = href.replace(/^https?:\/\/(www\.)?phuocsanhpharma\.com/i, '') || '/';
+      return `<a href="${local}">`;
+    }
+    if (tag === 'iframe') {
+      const src = (attrs.match(/src\s*=\s*"([^"]*)"/i) || [])[1] || '';
+      if (!/^https:\/\/(www\.)?(youtube\.com|youtube-nocookie\.com)\/embed\//i.test(src)) return '<iframe hidden>';
+      return `<iframe src="${src}" title="Video" loading="lazy" allowfullscreen>`;
+    }
+    return `<${tag}>`;
+  });
+  return h
+    .replace(/<iframe hidden><\/iframe>/g, '')
+    .replace(/<a>([\s\S]*?)<\/a>/g, '$1')
+    .replace(/\s*\(\s*\)/g, '') // dấu ngoặc rỗng còn lại sau khi link trích dẫn bị xóa
+    .replace(/<p>\s*(<br>\s*)*<\/p>/g, '')
+    .replace(/<(strong|b|em)>\s*<\/\1>/g, '')
+    .replace(/\n{2,}/g, '\n')
+    .trim();
+}
+
+const text = (html) => (html || '').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+
+/** "TRÀO NGƯỢC DẠ DÀY , ÓI NÔN" -> "Trào ngược dạ dày, ói nôn" */
+function sentence(s) {
+  s = text(s).replace(/\s+,/g, ',').replace(/,(?=\S)/g, ', ').replace(/[,\s]+$/, '');
+  if (!s) return '';
+  if (s === s.toUpperCase()) s = s.toLowerCase();
+  s = s.replace(/\b(gmp|who|gsp|glp)\b/gi, (m) => m.toUpperCase()); // giữ chữ viết tắt
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+// ---------- Danh mục ----------
+const cats = taxonomy
+  .filter((t) => t.taxonomy === 'product_cat')
+  .map((t) => {
+    const term = terms.find((x) => x.term_id === t.term_id);
+    return { ttid: t.term_taxonomy_id, slug: term.slug, name: term.name };
+  });
+
+// ---------- Sản phẩm ----------
+// Tên ngắn gọn để hiển thị (tên gốc trên WordPress viết hoa lẫn lộn).
+const NAMES = {
+  85: 'Stomaps', 112: 'Rhinips', 115: 'Bổ Phế Trị Ho', 118: 'Tỷ Tiên Phương',
+  123: 'Hương Sa Lục Quân', 124: 'Cảm Mạo Thông', 127: 'Trĩ Căn Đoạn', 131: 'Kim Tiền Thảo',
+  132: 'Thuốc Ho Trẻ Em Bổ Phổi', 134: 'Giải Nhiệt Tiêu Ban Lộ', 137: 'Kiện Nhi Tố',
+  139: 'Phong Thấp Vai Gáy', 141: 'Lương Huyết Tiêu Độc Gan', 145: 'An Thần Bổ Tâm',
+  146: 'Tráng Dương Kiện Thận Tinh', 148: 'Dưỡng Nhan Tố', 376: 'Sâm Quy Bổ Tâm Huyết',
+  394: 'Lương Huyết Tiêu Độc Gan', 396: 'Hương Sa Lục Quân', 399: 'Cồn Xoa Bóp Trật Đả Thấp Khớp',
+  401: 'Độc Hoạt Tang Ký Sinh',
+};
+// Mô tả ngắn cho sản phẩm thiếu "excerpt" trên web cũ.
+const SUMMARY_FALLBACK = { 376: 'Bổ khí huyết, dưỡng tâm, hỗ trợ người suy nhược, thiếu máu' };
+
+// Nhóm vấn đề sức khỏe để khách tìm nhanh.
+const CONCERNS = [
+  { slug: 'da-day', name: 'Dạ dày, tiêu hóa', ids: [85, 123, 396] },
+  { slug: 'xoang-mui', name: 'Xoang, mũi, cảm', ids: [112, 118, 124] },
+  { slug: 'ho-phoi', name: 'Ho, phổi', ids: [115, 132] },
+  { slug: 'xuong-khop', name: 'Xương khớp', ids: [139, 399, 401] },
+  { slug: 'gan-da', name: 'Gan, da, mụn', ids: [141, 394, 148] },
+  { slug: 'than-tiet-nieu', name: 'Thận, tiết niệu', ids: [131, 146, 127] },
+  { slug: 'tre-em', name: 'Trẻ em', ids: [132, 134, 137] },
+  { slug: 'tam-than', name: 'Tâm, thần kinh, khí huyết', ids: [145, 376] },
+];
+
+const products = posts
+  .filter((p) => p.post_type === 'product' && p.post_status === 'publish')
+  .sort((a, b) => Number(a.menu_order) - Number(b.menu_order) || Number(a.ID) - Number(b.ID))
+  .map((p) => {
+    const id = Number(p.ID);
+    const cat = rel
+      .filter((r) => r.object_id === p.ID)
+      .map((r) => cats.find((c) => c.ttid === r.term_taxonomy_id))
+      .find(Boolean);
+    const thumb = posts.find((x) => x.ID === metaOf(p.ID, '_thumbnail_id'));
+    return {
+      id,
+      slug: p.post_name,
+      name: NAMES[id] || sentence(p.post_title),
+      originalTitle: text(p.post_title),
+      category: cat ? cat.slug : null,
+      concerns: CONCERNS.filter((c) => c.ids.includes(id)).map((c) => c.slug),
+      summary: sentence(p.post_excerpt) || SUMMARY_FALLBACK[id] || '',
+      image: `/images/san-pham/${p.post_name}.jpg`,
+      oldImageUrl: thumb ? thumb.guid : null,
+      content: sanitize(p.post_content),
+      updated: p.post_modified.slice(0, 10),
+    };
+  });
+
+// ---------- Tin tức ----------
+const news = posts
+  .filter((p) => p.post_type === 'post' && p.post_status === 'publish')
+  .sort((a, b) => b.post_date.localeCompare(a.post_date))
+  .map((p) => {
+    const thumb = posts.find((x) => x.ID === metaOf(p.ID, '_thumbnail_id'));
+    return {
+      slug: p.post_name,
+      title: sentence(p.post_title),
+      date: p.post_date.slice(0, 10),
+      summary: text(p.post_excerpt) || text(p.post_content).slice(0, 220).replace(/\s\S*$/, '') + '…',
+      image: `/images/tin-tuc/${p.post_name}.jpg`,
+      oldImageUrl: thumb ? thumb.guid : null,
+      content: sanitize(p.post_content),
+    };
+  });
+
+// Trang Giới thiệu cũ được soạn lại thủ công trong data/company.json.
+
+fs.mkdirSync(OUT, { recursive: true });
+const write = (name, data) => fs.writeFileSync(path.join(OUT, name), JSON.stringify(data, null, 2) + '\n');
+write('categories.json', cats.map(({ slug, name }) => ({ slug, name })));
+write('concerns.json', CONCERNS.map(({ slug, name }) => ({ slug, name })));
+write('products.json', products);
+write('news.json', news);
+
+console.log(`Đã nhập ${products.length} sản phẩm, ${cats.length} danh mục, ${news.length} bài viết vào data/`);

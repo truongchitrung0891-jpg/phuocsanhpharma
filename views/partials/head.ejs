@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title ? `${title} | ${company.shortName}` : `${company.shortName} – Thuốc y học cổ truyền nhãn hiệu Thùng Đỏ` %></title>
+  <meta name="description" content="<%= description %>">
+  <link rel="canonical" href="<%= canonical %>">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="color-scheme" content="light">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:site_name" content="<%= company.shortName %>">
+  <meta property="og:title" content="<%= title || company.shortName %>">
+  <meta property="og:description" content="<%= description %>">
+  <meta property="og:url" content="<%= canonical %>">
+  <meta property="og:image" content="<%= company.siteUrl + (ogImage || '/images/logo-512.png') %>">
+  <link rel="icon" href="/images/favicon-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="<%= asset('/css/site.css') %>">
+  <script type="application/ld+json"><%- JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: company.name,
+    alternateName: company.shortName,
+    url: company.siteUrl,
+    logo: company.siteUrl + '/images/logo-512.png',
+    slogan: company.slogan,
+    foundingDate: String(company.since),
+    telephone: company.salesPhone,
+    address: { '@type': 'PostalAddress', streetAddress: company.address, addressCountry: 'VN' },
+    sameAs: [company.facebook],
+  }).replace(/</g, '\\u003c') %></script>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Bỏ qua, đến nội dung chính</a>
+<%- include('icons') %>
+<%- include('header') %>
+<main id="noi-dung">

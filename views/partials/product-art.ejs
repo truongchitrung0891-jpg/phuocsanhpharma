@@ -1,0 +1,38 @@
+<%#
+  Ảnh sản phẩm. Khi chưa có ảnh thật (public/images/san-pham/<slug>.jpg),
+  vẽ một hộp thuốc Thùng Đỏ (hoặc chai, với thuốc nước) mang tên sản phẩm.
+%>
+<% if (p.image) { %>
+  <img src="<%= p.image %>" alt="<%= p.name %> – <%= p.categoryName %>" width="600" height="720" loading="<%= typeof eager !== 'undefined' && eager ? 'eager' : 'lazy' %>">
+<% } else {
+     const lines = wrapName(p.name);
+     const startY = 200 - (lines.length - 1) * 17;
+     const bottle = p.category === 'thuoc-nuoc';
+%>
+  <svg class="art" viewBox="0 0 300 360" role="img" aria-label="Minh họa <%= bottle ? 'chai' : 'hộp' %> <%= p.name %>">
+    <% if (bottle) { %>
+      <rect x="122" y="30" width="56" height="34" rx="4" fill="#4A0A0C"/>
+      <rect x="116" y="58" width="68" height="14" rx="3" fill="#D4A84B"/>
+      <path d="M128 72h44v22c0 8 34 20 34 48v178c0 10-8 16-16 16H110c-8 0-16-6-16-16V142c0-28 34-40 34-48z" fill="#A01C1F"/>
+      <rect x="104" y="136" width="92" height="154" rx="6" fill="#F7EFDF" stroke="#D4A84B" stroke-width="3"/>
+      <text x="150" y="160" text-anchor="middle" class="art__brand" fill="#A01C1F">Phước Sanh</text>
+      <% lines.forEach((l, i) => { %>
+        <text x="150" y="<%= 200 + i * 26 - (lines.length - 1) * 13 + 10 %>" text-anchor="middle" class="art__name art__name--sm" fill="#2A1C14"><%= l %></text>
+      <% }) %>
+      <text x="150" y="278" text-anchor="middle" class="art__kind" fill="#5C4636"><%= p.categoryName %></text>
+    <% } else { %>
+      <path d="M232 64l28-22v258l-28 22z" fill="#6B0F12"/>
+      <path d="M40 64l28-22h192l-28 22z" fill="#C2352F"/>
+      <rect x="40" y="64" width="192" height="258" fill="#A01C1F"/>
+      <rect x="52" y="76" width="168" height="234" fill="none" stroke="#D4A84B" stroke-width="2.5"/>
+      <rect x="58" y="82" width="156" height="222" fill="none" stroke="#D4A84B" stroke-width="1"/>
+      <text x="136" y="114" text-anchor="middle" class="art__brand" fill="#D4A84B">Phước Sanh</text>
+      <line x1="96" y1="128" x2="176" y2="128" stroke="#D4A84B" stroke-width="1"/>
+      <% lines.forEach((l, i) => { %>
+        <text x="136" y="<%= startY + i * 34 %>" text-anchor="middle" class="art__name" fill="#F7EFDF"><%= l %></text>
+      <% }) %>
+      <rect x="84" y="262" width="104" height="26" rx="13" fill="#6B0F12"/>
+      <text x="136" y="280" text-anchor="middle" class="art__kind" fill="#F7EFDF"><%= p.categoryName %></text>
+    <% } %>
+  </svg>
+<% } %>

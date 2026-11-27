@@ -1,0 +1,67 @@
+<%- include('partials/head') %>
+<section class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span aria-hidden="true">/</span><span aria-current="page">Giới thiệu</span></nav>
+    <h1 class="page-head__title">Từ Phước Sanh Đường đến Phước Sanh Pharma</h1>
+    <p class="page-head__lead"><%= company.intro %></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap about">
+    <div class="about__main">
+      <h2 class="section__title">Lịch sử phát triển</h2>
+      <ol class="timeline timeline--full">
+        <% company.history.forEach((h) => { %>
+          <li>
+            <span class="timeline__year"><%= h.year %></span>
+            <span class="timeline__title"><%= h.title %></span>
+            <p><%= h.text %></p>
+          </li>
+        <% }) %>
+      </ol>
+    </div>
+    <aside class="about__card" aria-labelledby="thong-tin">
+      <img class="about__logo" src="<%= asset('/images/logo.png') %>" alt="Logo <%= company.shortName %>, nhãn hiệu Thùng Đỏ" width="160" height="160">
+      <h2 class="about__card-title" id="thong-tin">Thông tin công ty</h2>
+      <dl>
+        <dt>Tên công ty</dt><dd><%= company.name %></dd>
+        <dt>Tên viết tắt</dt><dd><%= company.shortName %></dd>
+        <dt>Nhãn hiệu</dt><dd>Thùng Đỏ</dd>
+        <dt>Trụ sở</dt><dd><%= company.address %></dd>
+        <dt>Điện thoại đặt hàng</dt><dd><a href="<%= contact.tel %>"><%= contact.telLabel %></a></dd>
+        <dt>Văn phòng</dt><dd><a href="<%= contact.officeTel %>"><%= contact.officeLabel %></a></dd>
+        <dt>Khẩu hiệu</dt><dd><%= company.slogan %></dd>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="wrap two-col">
+    <div>
+      <h2 class="section__title">Thế mạnh của Phước Sanh</h2>
+      <ul class="ticks">
+        <% company.strengths.forEach((s) => { %><li><%= s %></li><% }) %>
+      </ul>
+    </div>
+    <div>
+      <h2 class="section__title">Chính sách chất lượng</h2>
+      <p><%= company.qualityPolicy %></p>
+      <p>Để thực hiện chính sách này, Phước Sanh cam kết:</p>
+      <ul class="ticks">
+        <% company.qualityCommitments.forEach((s) => { %><li><%= s %></li><% }) %>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap motto">
+    <p class="motto__quote"><%= company.slogan %></p>
+    <p class="motto__text"><%= company.motto %></p>
+  </div>
+</section>
+
+<%- include('partials/order-band') %>
+<%- include('partials/foot') %>

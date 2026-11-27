@@ -1,0 +1,16 @@
+<%- include('partials/head') %>
+<section class="page-head">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span aria-hidden="true">/</span><span aria-current="page">Tin tức</span></nav>
+    <h1 class="page-head__title">Tin tức</h1>
+    <p class="page-head__lead">Hoạt động của nhà máy và công ty Phước Sanh Pharma.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <ul class="news-list">
+      <% news.forEach((n) => { %><%- include('partials/news-item', { n }) %><% }) %>
+    </ul>
+  </div>
+</section>
+<%- include('partials/foot') %>

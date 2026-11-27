@@ -1,0 +1,12 @@
+<li class="news-item">
+  <a href="/<%= n.slug %>/">
+    <% if (n.image) { %><img src="<%= n.image %>" alt="" width="480" height="300" loading="lazy"><% } else { %>
+      <span class="news-item__badge" aria-hidden="true"><svg class="icon"><use href="#i-shield"/></svg></span>
+    <% } %>
+    <span class="news-item__body">
+      <time datetime="<%= n.date %>"><%= formatDate(n.date) %></time>
+      <span class="news-item__title"><%= n.title %></span>
+      <span class="news-item__summary"><%= n.summary %></span>
+    </span>
+  </a>
+</li>

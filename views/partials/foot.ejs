@@ -1,0 +1,68 @@
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div class="footer__brand">
+      <a class="brand brand--light" href="/">
+        <%- include('seal') %>
+        <span class="brand__text">
+          <span class="brand__name"><%= company.shortName %></span>
+          <span class="brand__sub"><%= company.slogan %></span>
+        </span>
+      </a>
+      <p class="footer__company"><%= company.name %></p>
+      <p><%= company.address %></p>
+    </div>
+    <div>
+      <h2 class="footer__title">Về Phước Sanh</h2>
+      <ul class="footer__list">
+        <li><a href="/gioi-thieu/">Lịch sử phát triển</a></li>
+        <li><a href="/gioi-thieu/">Chính sách chất lượng</a></li>
+        <li><a href="/tin-tuc/">Tin tức</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer__title">Sản phẩm</h2>
+      <ul class="footer__list">
+        <% categories.forEach((c) => { %>
+          <li><a href="/danh-muc-san-pham/<%= c.slug %>/"><%= c.name %></a></li>
+        <% }) %>
+        <li><a href="/san-pham/">Tất cả sản phẩm</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer__title">Liên hệ đặt hàng</h2>
+      <ul class="footer__list">
+        <li><a href="<%= contact.tel %>">Hotline, Zalo: <strong><%= contact.telLabel %></strong></a></li>
+        <li><a href="<%= contact.officeTel %>">Văn phòng: <%= contact.officeLabel %></a></li>
+        <li><a href="<%= contact.facebook %>" rel="noopener" target="_blank">Facebook: PhuocSanhPharma</a></li>
+        <li><a href="/lien-he/">Bản đồ đường đi</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__legal">
+    <div class="wrap">
+      <p>© <%= new Date().getFullYear() %> <%= company.name %>. Giấy chứng nhận GMP-WHO, GSP, GLP số 584/GCN-QLD do Cục Quản lý Dược – Bộ Y tế cấp ngày 02/11/2015. Giấy chứng nhận đủ điều kiện hành nghề y học cổ truyền số 061/GCN.HNYHCT do Sở Y tế Long An cấp ngày 27/04/2004.</p>
+      <p>Thông tin trên website chỉ để tham khảo, không thay thế chẩn đoán và chỉ định của thầy thuốc. Đọc kỹ hướng dẫn sử dụng trước khi dùng.</p>
+    </div>
+  </div>
+</footer>
+
+<nav class="quick-contact" aria-label="Liên hệ nhanh">
+  <a class="quick-contact__item quick-contact__item--call" href="<%= contact.tel %>">
+    <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>Gọi <%= contact.telLabel %></span>
+  </a>
+  <a class="quick-contact__item quick-contact__item--zalo" href="<%= contact.zalo %>" rel="noopener" target="_blank">
+    <svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><span>Zalo</span>
+  </a>
+  <a class="quick-contact__item quick-contact__item--fb" href="<%= contact.messenger %>" rel="noopener" target="_blank">
+    <svg class="icon" aria-hidden="true"><use href="#i-messenger"/></svg><span>Messenger</span>
+  </a>
+  <a class="quick-contact__item quick-contact__item--map" href="/lien-he/">
+    <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg><span>Bản đồ</span>
+  </a>
+</nav>
+
+<script src="<%= asset('/js/site.js') %>" defer></script>
+</body>
+</html>

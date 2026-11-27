@@ -1,0 +1,13 @@
+<%- include('partials/head') %>
+<article class="article">
+  <div class="wrap wrap--narrow">
+    <nav class="crumbs" aria-label="Đường dẫn"><a href="/">Trang chủ</a><span aria-hidden="true">/</span><a href="/tin-tuc/">Tin tức</a></nav>
+    <h1 class="article__title"><%= article.title %></h1>
+    <p class="article__date">Đăng ngày <time datetime="<%= article.date %>"><%= formatDate(article.date) %></time></p>
+    <% if (article.image) { %><img class="article__image" src="<%= article.image %>" alt="" width="960" height="600"><% } %>
+    <div class="prose"><%- article.content %></div>
+    <p><a class="link-strong" href="/tin-tuc/">Xem các tin khác</a></p>
+  </div>
+</article>
+<%- include('partials/order-band') %>
+<%- include('partials/foot') %>
