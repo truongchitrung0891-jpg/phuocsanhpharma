@@ -79,6 +79,15 @@ Lần đầu push, Windows sẽ mở cửa sổ đăng nhập GitHub.
 
 > File `.sql.gz` (bản sao lưu database cũ) **không được** đưa lên GitHub vì có thông tin khách hàng và mật khẩu đã mã hóa. `.gitignore` đã chặn sẵn.
 
+## Đưa lên Vercel (miễn phí)
+
+1. Đăng nhập vercel.com bằng tài khoản GitHub, chọn **Add New → Project**, Import repo `phuocsanhpharma`.
+2. Giữ nguyên cấu hình (Vercel đọc `vercel.json`: lệnh `npm run build`, thư mục `dist`). Website không cần Environment Variables. Bấm **Deploy**.
+3. **Settings → Domains**: thêm `phuocsanhpharma.com` và `www.phuocsanhpharma.com` (chọn chuyển www về tên miền chính).
+4. Ở Mắt Bão, sửa bản ghi DNS theo đúng thông số Vercel hiển thị (thường là A `@` → `76.76.21.21`, CNAME `www` → `cname.vercel-dns.com`). Không xóa bản ghi MX/TXT của email.
+
+Từ đó, mỗi lần push lên nhánh `main`, Vercel tự build và cập nhật website. `vercel.json` được `npm run build` tạo lại từ `src/redirects.js`; khi đổi chuyển hướng, nhớ build rồi commit kèm file này.
+
 ## Đưa lên Hostinger
 
 Chọn **một** trong hai cách, tùy gói hosting.

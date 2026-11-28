@@ -1,0 +1,139 @@
+{
+  "$comment": "Tạo tự động bởi scripts/build-static.js – sửa chuyển hướng trong src/redirects.js",
+  "framework": null,
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/trang-chu",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/trang-chu/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/gio-hang",
+      "destination": "/san-pham/",
+      "permanent": true
+    },
+    {
+      "source": "/gio-hang/",
+      "destination": "/san-pham/",
+      "permanent": true
+    },
+    {
+      "source": "/thanh-toan",
+      "destination": "/san-pham/",
+      "permanent": true
+    },
+    {
+      "source": "/thanh-toan/",
+      "destination": "/san-pham/",
+      "permanent": true
+    },
+    {
+      "source": "/tai-khoan",
+      "destination": "/lien-he/",
+      "permanent": true
+    },
+    {
+      "source": "/tai-khoan/",
+      "destination": "/lien-he/",
+      "permanent": true
+    },
+    {
+      "source": "/dai-ly-chinh-hang",
+      "destination": "/lien-he/",
+      "permanent": true
+    },
+    {
+      "source": "/dai-ly-chinh-hang/",
+      "destination": "/lien-he/",
+      "permanent": true
+    },
+    {
+      "source": "/shop",
+      "destination": "/san-pham/",
+      "permanent": true
+    },
+    {
+      "source": "/shop/",
+      "destination": "/san-pham/",
+      "permanent": true
+    },
+    {
+      "source": "/category/tin-tuc",
+      "destination": "/tin-tuc/",
+      "permanent": true
+    },
+    {
+      "source": "/category/tin-tuc/",
+      "destination": "/tin-tuc/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/gmp-who",
+      "destination": "/tin-tuc/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/gmp-who/",
+      "destination": "/tin-tuc/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/phuoc-sanh-pharma",
+      "destination": "/tin-tuc/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/phuoc-sanh-pharma/",
+      "destination": "/tin-tuc/",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/rhinips-viem-xoang-viem-mui-di-ung",
+      "destination": "/san-pham/",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/rhinips-viem-xoang-viem-mui-di-ung/",
+      "destination": "/san-pham/",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/kim-tien-thao",
+      "destination": "/san-pham/",
+      "permanent": true
+    },
+    {
+      "source": "/san-pham/kim-tien-thao/",
+      "destination": "/san-pham/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(css|js)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    }
+  ]
+}

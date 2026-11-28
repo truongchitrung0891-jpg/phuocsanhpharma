@@ -3,6 +3,7 @@
  * Xuất toàn bộ website thành HTML tĩnh trong thư mục dist/.
  * Dùng khi gói hosting không chạy được Node.js (gói Shared/Premium của Hostinger):
  * chỉ cần upload nội dung dist/ vào public_html.
+ * Vercel cũng chạy lệnh này rồi đăng thư mục dist/ (xem vercel.json).
  *
  *   npm run build
  */
@@ -64,7 +65,26 @@ function htaccess() {
   ].join('\n');
 }
 
+/** vercel.json: cấu hình cho Vercel, chuyển hướng lấy từ src/redirects.js để luôn khớp với .htaccess. */
+function vercelConfig() {
+  return {
+    $comment: 'Tạo tự động bởi scripts/build-static.js – sửa chuyển hướng trong src/redirects.js',
+    framework: null,
+    buildCommand: 'npm run build',
+    outputDirectory: 'dist',
+    trailingSlash: true,
+    // Mỗi link cũ ghi cả dạng có và không có dấu "/" cuối cho chắc khớp.
+    redirects: redirects.flatMap(([from, to]) => [from.replace(/\/$/, ''), from].map((source) => ({ source, destination: to, permanent: true }))),
+    headers: [
+      { source: '/(css|js)/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800' }] },
+      { source: '/images/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=2592000' }] },
+    ],
+  };
+}
+
 (async () => {
+  // Trên máy: cập nhật vercel.json (Vercel đọc file này trước khi build nên phải commit kèm).
+  if (!process.env.VERCEL) fs.writeFileSync(path.join(ROOT, 'vercel.json'), JSON.stringify(vercelConfig(), null, 2) + '\n');
   fs.rmSync(DIST, { recursive: true, force: true });
   copyDir(path.join(ROOT, 'public'), DIST);
 
