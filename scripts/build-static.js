@@ -68,7 +68,6 @@ function htaccess() {
 /** vercel.json: cấu hình cho Vercel, chuyển hướng lấy từ src/redirects.js để luôn khớp với .htaccess. */
 function vercelConfig() {
   return {
-    $comment: 'Tạo tự động bởi scripts/build-static.js – sửa chuyển hướng trong src/redirects.js',
     framework: null,
     buildCommand: 'npm run build',
     outputDirectory: 'dist',
