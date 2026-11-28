@@ -3,7 +3,7 @@
 Website giới thiệu sản phẩm thuốc y học cổ truyền của Công ty TNHH MTV Dược phẩm Phước Sanh Pharma.
 Viết bằng Node.js (Express + EJS). Dữ liệu nằm trong file JSON, không cần database.
 
-- 19 sản phẩm, 4 nhóm (viên nang, viên hoàn, thuốc nước, thuốc dùng ngoài), lọc theo 8 nhóm nhu cầu, tìm kiếm không dấu.
+- Catalog sản phẩm theo 4 nhóm (viên nang, viên hoàn, thuốc nước, thuốc dùng ngoài), lọc theo 8 nhóm nhu cầu, tìm kiếm không dấu.
 - Trang: Trang chủ, Giới thiệu, Sản phẩm, Chi tiết sản phẩm, Tin tức, Liên hệ.
 - Nút Gọi điện, Zalo, Messenger luôn hiện trên mọi trang.
 - Giữ nguyên đường dẫn của website WordPress cũ (`/san-pham/<tên>/`, `/danh-muc-san-pham/<nhóm>/`, `/gioi-thieu/`…), nên link cũ trên Google vẫn vào được.
