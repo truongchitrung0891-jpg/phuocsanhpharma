@@ -88,7 +88,8 @@ function asset(url) {
   }
 }
 
-/** Ảnh banner trang chủ (tùy chọn): đặt file public/images/banner.jpg để hiện làm nền. */
-const heroImage = imageIfExists('/images/banner.jpg');
+/** Banner trang chủ: sửa danh sách trong data/banners.json, ảnh đặt trong public/images/banner/. */
+const banners = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'banners.json'), 'utf8'))
+  .filter((b) => fs.existsSync(path.join(PUBLIC, b.image)));
 
-module.exports = { asset, heroImage, company, categories, concerns, products, news, contact, nav, formatPhone, formatDate, fold, related, wrapName };
+module.exports = { asset, banners, company, categories, concerns, products, news, contact, nav, formatPhone, formatDate, fold, related, wrapName };

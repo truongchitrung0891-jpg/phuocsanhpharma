@@ -17,6 +17,43 @@
     });
   }
 
+  // Banner trượt trang chủ: vuốt, mũi tên, chấm; tự chuyển 6 giây, dừng khi rê chuột hoặc khi máy bật giảm chuyển động.
+  var slider = document.querySelector('[data-slider]');
+  if (slider) {
+    var track = slider.querySelector('[data-track]');
+    var dots = Array.prototype.slice.call(slider.querySelectorAll('[data-dot]'));
+    var total = track.children.length;
+    var current = 0;
+    var go = function (i) {
+      current = (i + total) % total;
+      track.scrollTo({ left: current * track.clientWidth });
+    };
+    track.addEventListener('scroll', function () {
+      var i = Math.round(track.scrollLeft / track.clientWidth);
+      if (i === current && dots[i] && dots[i].hasAttribute('aria-current')) return;
+      current = i;
+      dots.forEach(function (d, n) { if (n === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+    }, { passive: true });
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var timer = null;
+    var start = function () { if (!reduce && total > 1 && !timer) timer = setInterval(function () { go(current + 1); }, 6000); };
+    var stop = function () { clearInterval(timer); timer = null; };
+    var pick = function (i) { stop(); go(i); start(); };
+    dots.forEach(function (d, n) { d.addEventListener('click', function () { pick(n); }); });
+    var prev = slider.querySelector('[data-prev]');
+    var next = slider.querySelector('[data-next]');
+    if (prev) prev.addEventListener('click', function () { pick(current - 1); });
+    if (next) next.addEventListener('click', function () { pick(current + 1); });
+
+    slider.addEventListener('mouseenter', stop);
+    slider.addEventListener('mouseleave', start);
+    slider.addEventListener('focusin', stop);
+    slider.addEventListener('focusout', start);
+    slider.addEventListener('touchstart', stop, { passive: true });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+    start();
+  }
+
   var grid = document.querySelector('[data-grid]');
   var filters = document.querySelector('[data-filters]');
   if (!grid || !filters) return;

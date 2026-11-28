@@ -7,7 +7,7 @@
 <% } else {
      const lines = wrapName(p.name);
      const startY = 200 - (lines.length - 1) * 17;
-     const bottle = p.category === 'thuoc-nuoc';
+     const bottle = p.category === 'thuoc-nuoc' || p.category === 'thuoc-dung-ngoai';
 %>
   <svg class="art" viewBox="0 0 300 360" role="img" aria-label="Minh họa <%= bottle ? 'chai' : 'hộp' %> <%= p.name %>">
     <% if (bottle) { %>

@@ -16,22 +16,6 @@
     "updated": "2026-03-25"
   },
   {
-    "id": 112,
-    "slug": "rhinips-viem-xoang-viem-mui-di-ung",
-    "name": "Rhinips",
-    "originalTitle": "RHINIPS - VIÊM XOANG , VIÊM MŨI DỊ ỨNG",
-    "category": "vien-nang",
-    "concerns": [
-      "xoang-mui"
-    ],
-    "summary": "Rhinips là thuốc chuyên trị viêm xoang, viêm mũi dị ứng, các chứng nghẹt mũi, sổ mũi.",
-    "image": "/images/san-pham/rhinips-viem-xoang-viem-mui-di-ung.jpg",
-    "oldImageUrl": "https://phuocsanhpharma.com/wp-content/uploads/2023/03/RHINIPS.png",
-    "audience": "",
-    "usage": "<ul><li>Trẻ em 5 – 10 tuổi: <strong>1 viên/lần, ngày 2 lần</strong></li>\n<li>Trẻ em 10 – 15 tuổi: <strong>2 viên/lần, ngày 2 lần</strong></li>\n<li>Từ 15 tuổi trở lên: <strong>3 viên/lần, ngày 2 lần</strong></li>\n</ul>",
-    "updated": "2026-05-01"
-  },
-  {
     "id": 115,
     "slug": "bo-phe-tri-ho",
     "name": "Bổ Phế Trị Ho",
@@ -110,22 +94,6 @@
     "audience": "<ul><li>Người bị <strong>trĩ nội, trĩ ngoại</strong></li>\n<li>Người thường xuyên <strong>táo bón, khó đi đại tiện</strong></li>\n<li>Người có dấu hiệu <strong>đau rát, chảy máu khi đi đại tiện</strong></li>\n</ul>",
     "usage": "<h3>Liều dùng</h3>\n<ul><li>Ngày uống <strong>2–3 lần</strong></li>\n<li>Trẻ em 5 – 10 tuổi: <strong>1 viên/lần</strong></li>\n<li>Trẻ em 10 – 15 tuổi: <strong>2 viên/lần</strong></li>\n<li>Từ 15 tuổi trở lên: <strong>3 viên/lần</strong></li>\n</ul>\n<h3>Cách dùng</h3>\n<p>Uống với nước đun sôi để nguội</p>",
     "updated": "2026-05-01"
-  },
-  {
-    "id": 131,
-    "slug": "kim-tien-thao",
-    "name": "Kim Tiền Thảo",
-    "originalTitle": "KIM TIỀN THẢO",
-    "category": "vien-nang",
-    "concerns": [
-      "than-tiet-nieu"
-    ],
-    "summary": "Sỏi thận, sỏi mật",
-    "image": "/images/san-pham/kim-tien-thao.jpg",
-    "oldImageUrl": "https://phuocsanhpharma.com/wp-content/uploads/2023/03/DESMODIPS.png",
-    "audience": "",
-    "usage": "<ul><li>Từ 15 tuổi trở lên: <strong>2 viên/lần, ngày 2 lần</strong></li>\n<li>Người lớn: <strong>3 viên/lần, ngày 2 lần</strong></li>\n</ul>\n<p>Uống với nhiều nước để hỗ trợ đào thải sỏi tốt hơn</p>",
-    "updated": "2026-04-30"
   },
   {
     "id": 132,
@@ -309,7 +277,7 @@
     "slug": "con-xoa-bop-trat-da-thap-khop",
     "name": "Cồn Xoa Bóp Trật Đả Thấp Khớp",
     "originalTitle": "CỒN XOA BÓP TRẬT ĐÃ THẤP KHỚP",
-    "category": "vien-nang",
+    "category": "thuoc-dung-ngoai",
     "concerns": [
       "xuong-khop"
     ],

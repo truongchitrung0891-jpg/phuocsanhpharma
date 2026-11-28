@@ -1,40 +1,40 @@
 <%- include('partials/head') %>
-<%
-  // Tủ thuốc: mỗi ngăn một sản phẩm (bỏ trùng tên giữa các dạng bào chế).
-  const seen = new Set();
-  const drawers = products.filter((p) => !seen.has(p.name) && seen.add(p.name)).slice(0, 12);
-%>
 
-<%# 1. Banner %>
-<section class="hero<%= heroImage ? ' hero--photo' : '' %>"<%- heroImage ? ` style="--hero-img:url('${heroImage}')"` : '' %>>
-  <div class="wrap hero__grid">
-    <div class="hero__copy">
-      <p class="hero__kicker">Phước Sanh Đường, từ năm <%= company.since %></p>
-      <h1 class="hero__title">Thuốc y học cổ truyền <span class="hero__title-line">nhãn hiệu Thùng Đỏ</span></h1>
-      <p class="hero__lead">Từ nhà thuốc bắt mạch kê toa ở Đức Hòa năm 1952 đến nhà máy đạt chuẩn GMP-WHO hôm nay.</p>
-      <div class="hero__actions">
-        <a class="btn btn--red btn--lg" href="/san-pham/">Xem sản phẩm</a>
-        <a class="btn btn--line btn--lg" href="<%= contact.tel %>">
-          <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
-          <%= contact.telLabel %>
-        </a>
-      </div>
+<%# 1. Banner trượt %>
+<% if (banners.length) { %>
+<section class="slider" aria-roledescription="carousel" aria-label="Banner Phước Sanh Pharma" data-slider>
+  <div class="slider__track" data-track>
+    <% banners.forEach((b, i) => { %>
+      <a class="slider__slide" href="<%= b.link %>" aria-roledescription="slide" aria-label="<%= i + 1 %> / <%= banners.length %>">
+        <img src="<%= asset(b.image) %>" alt="<%= b.alt %>" width="1280" height="569"<%- i === 0 ? ' fetchpriority="high"' : ' loading="lazy"' %>>
+      </a>
+    <% }) %>
+  </div>
+  <% if (banners.length > 1) { %>
+    <button class="slider__arrow slider__arrow--prev" type="button" aria-label="Banner trước" data-prev><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+    <button class="slider__arrow slider__arrow--next" type="button" aria-label="Banner sau" data-next><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></button>
+    <div class="slider__dots">
+      <% banners.forEach((b, i) => { %><button type="button" aria-label="Xem banner <%= i + 1 %>"<%- i === 0 ? ' aria-current="true"' : '' %> data-dot="<%= i %>"></button><% }) %>
     </div>
-    <% if (!heroImage) { %>
-    <nav class="cabinet" aria-label="Tủ thuốc: chọn nhanh một sản phẩm">
-      <div class="cabinet__crown"><span><%= company.slogan %></span></div>
-      <ul class="cabinet__drawers">
-        <% drawers.forEach((p) => { %>
-          <li>
-            <a class="drawer" href="/san-pham/<%= p.slug %>/">
-              <span class="drawer__label"><%= p.name %></span>
-              <span class="drawer__ring" aria-hidden="true"></span>
-            </a>
-          </li>
-        <% }) %>
-      </ul>
-    </nav>
-    <% } %>
+  <% } %>
+</section>
+<% } %>
+
+<%# Lời chào %>
+<section class="welcome">
+  <div class="wrap welcome__grid">
+    <div>
+      <p class="welcome__kicker">Phước Sanh Đường, từ năm <%= company.since %></p>
+      <h1 class="welcome__title">Thuốc y học cổ truyền nhãn hiệu Thùng Đỏ</h1>
+      <p class="welcome__lead">Từ nhà thuốc bắt mạch kê toa ở Đức Hòa năm 1952 đến nhà máy đạt chuẩn GMP-WHO hôm nay.</p>
+    </div>
+    <div class="welcome__actions">
+      <a class="btn btn--red btn--lg" href="/san-pham/">Xem sản phẩm</a>
+      <a class="btn btn--line btn--lg" href="<%= contact.tel %>">
+        <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>
+        <%= contact.telLabel %>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -43,7 +43,7 @@
   <ul class="wrap stats__row">
     <li><svg class="stats__icon" aria-hidden="true"><use href="#i-house"/></svg><span class="stats__value">Từ 1952</span><span class="stats__label">Khởi nguồn từ nhà thuốc Phước Sanh Đường</span></li>
     <li><svg class="stats__icon" aria-hidden="true"><use href="#i-cert"/></svg><span class="stats__value">GMP-WHO</span><span class="stats__label">Nhà máy được Bộ Y tế chứng nhận năm 2015</span></li>
-    <li><svg class="stats__icon" aria-hidden="true"><use href="#i-capsule"/></svg><span class="stats__value"><%= products.length %> sản phẩm</span><span class="stats__label">Viên nang, viên hoàn, thuốc nước</span></li>
+    <li><svg class="stats__icon" aria-hidden="true"><use href="#i-capsule"/></svg><span class="stats__value"><%= products.length %> sản phẩm</span><span class="stats__label">Viên nang, viên hoàn, thuốc nước, thuốc dùng ngoài</span></li>
     <li><svg class="stats__icon" aria-hidden="true"><use href="#i-factory"/></svg><span class="stats__value">Đức Hòa</span><span class="stats__label">Nhà máy và trụ sở tại Long An</span></li>
   </ul>
 </section>

@@ -242,12 +242,18 @@ const cats = taxonomy
     const term = terms.find((x) => x.term_id === t.term_id);
     return { ttid: t.term_taxonomy_id, slug: term.slug, name: term.name };
   });
+// Nhóm riêng cho thuốc dùng ngoài (web cũ để chung trong Viên Nang).
+cats.push({ slug: 'thuoc-dung-ngoai', name: 'Thuốc Dùng Ngoài' });
 
 // ---------- Sản phẩm ----------
+// Sản phẩm không còn đưa lên website: 112 Rhinips, 131 Kim Tiền Thảo (link cũ chuyển hướng trong src/redirects.js).
+const EXCLUDED = new Set([112, 131]);
+// Sửa danh mục so với web cũ: 399 Cồn Xoa Bóp là thuốc dùng ngoài.
+const CATEGORY_OVERRIDE = { 399: 'thuoc-dung-ngoai' };
 // Tên ngắn gọn để hiển thị (tên gốc trên WordPress viết hoa lẫn lộn).
 const NAMES = {
-  85: 'Stomaps', 112: 'Rhinips', 115: 'Bổ Phế Trị Ho', 118: 'Tỷ Tiên Phương',
-  123: 'Hương Sa Lục Quân', 124: 'Cảm Mạo Thông', 127: 'Trĩ Căn Đoạn', 131: 'Kim Tiền Thảo',
+  85: 'Stomaps', 115: 'Bổ Phế Trị Ho', 118: 'Tỷ Tiên Phương',
+  123: 'Hương Sa Lục Quân', 124: 'Cảm Mạo Thông', 127: 'Trĩ Căn Đoạn',
   132: 'Thuốc Ho Trẻ Em Bổ Phổi', 134: 'Giải Nhiệt Tiêu Ban Lộ', 137: 'Kiện Nhi Tố',
   139: 'Phong Thấp Vai Gáy', 141: 'Lương Huyết Tiêu Độc Gan', 145: 'An Thần Bổ Tâm',
   146: 'Tráng Dương Kiện Thận Tinh', 148: 'Dưỡng Nhan Tố', 376: 'Sâm Quy Bổ Tâm Huyết',
@@ -260,17 +266,17 @@ const SUMMARY_FALLBACK = { 376: 'Bổ khí huyết, dưỡng tâm, hỗ trợ ng
 // Nhóm vấn đề sức khỏe để khách tìm nhanh.
 const CONCERNS = [
   { slug: 'da-day', name: 'Dạ dày, tiêu hóa', ids: [85, 123, 396] },
-  { slug: 'xoang-mui', name: 'Xoang, mũi, cảm', ids: [112, 118, 124] },
+  { slug: 'xoang-mui', name: 'Xoang, mũi, cảm', ids: [118, 124] },
   { slug: 'ho-phoi', name: 'Ho, phổi', ids: [115, 132] },
   { slug: 'xuong-khop', name: 'Xương khớp', ids: [139, 399, 401] },
   { slug: 'gan-da', name: 'Gan, da, mụn', ids: [141, 394, 148] },
-  { slug: 'than-tiet-nieu', name: 'Thận, tiết niệu', ids: [131, 146, 127] },
+  { slug: 'than-tiet-nieu', name: 'Thận, tiết niệu', ids: [146, 127] },
   { slug: 'tre-em', name: 'Trẻ em', ids: [132, 134, 137] },
   { slug: 'tam-than', name: 'Tâm, thần kinh, khí huyết', ids: [145, 376] },
 ];
 
 const products = posts
-  .filter((p) => p.post_type === 'product' && p.post_status === 'publish')
+  .filter((p) => p.post_type === 'product' && p.post_status === 'publish' && !EXCLUDED.has(Number(p.ID)))
   .sort((a, b) => Number(a.menu_order) - Number(b.menu_order) || Number(a.ID) - Number(b.ID))
   .map((p) => {
     const id = Number(p.ID);
@@ -286,7 +292,7 @@ const products = posts
       slug: p.post_name,
       name: NAMES[id] || sentence(p.post_title),
       originalTitle: text(p.post_title),
-      category: cat ? cat.slug : null,
+      category: CATEGORY_OVERRIDE[id] || (cat ? cat.slug : null),
       concerns: CONCERNS.filter((c) => c.ids.includes(id)).map((c) => c.slug),
       summary: sentence(p.post_excerpt) || SUMMARY_FALLBACK[id] || '',
       image: `/images/san-pham/${p.post_name}.jpg`,

@@ -10,4 +10,7 @@ module.exports = [
   ['/category/tin-tuc/', '/tin-tuc/'],
   ['/tag/gmp-who/', '/tin-tuc/'],
   ['/tag/phuoc-sanh-pharma/', '/tin-tuc/'],
+  // Sản phẩm đã ngừng giới thiệu trên website
+  ['/san-pham/rhinips-viem-xoang-viem-mui-di-ung/', '/san-pham/'],
+  ['/san-pham/kim-tien-thao/', '/san-pham/'],
 ];

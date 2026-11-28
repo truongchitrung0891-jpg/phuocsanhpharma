@@ -10,5 +10,9 @@
   {
     "slug": "thuoc-nuoc",
     "name": "Thuốc Nước"
+  },
+  {
+    "slug": "thuoc-dung-ngoai",
+    "name": "Thuốc Dùng Ngoài"
   }
 ]

@@ -3,7 +3,7 @@
 Website giới thiệu sản phẩm thuốc y học cổ truyền của Công ty TNHH MTV Dược phẩm Phước Sanh Pharma.
 Viết bằng Node.js (Express + EJS). Dữ liệu nằm trong file JSON, không cần database.
 
-- 21 sản phẩm, 3 dạng bào chế (viên nang, viên hoàn, thuốc nước), lọc theo 8 nhóm nhu cầu, tìm kiếm không dấu.
+- 19 sản phẩm, 4 nhóm (viên nang, viên hoàn, thuốc nước, thuốc dùng ngoài), lọc theo 8 nhóm nhu cầu, tìm kiếm không dấu.
 - Trang: Trang chủ, Giới thiệu, Sản phẩm, Chi tiết sản phẩm, Tin tức, Liên hệ.
 - Nút Gọi điện, Zalo, Messenger luôn hiện trên mọi trang.
 - Giữ nguyên đường dẫn của website WordPress cũ (`/san-pham/<tên>/`, `/danh-muc-san-pham/<nhóm>/`, `/gioi-thieu/`…), nên link cũ trên Google vẫn vào được.
@@ -38,13 +38,11 @@ Sản phẩm nào chưa có ảnh, web tự vẽ hộp Thùng Đỏ mang tên s�
 | Tên file | Sản phẩm |
 |---|---|
 | `thuoc-stomaps-tri-trao-nguoc-da-day.jpg` | Stomaps |
-| `rhinips-viem-xoang-viem-mui-di-ung.jpg` | Rhinips |
 | `bo-phe-tri-ho.jpg` | Bổ Phế Trị Ho |
 | `ty-tien-phuong.jpg` | Tỷ Tiên Phương |
 | `huong-sa-luc-quan.jpg` | Hương Sa Lục Quân |
 | `phuoc-sanh-cam-mao-thong.jpg` | Cảm Mạo Thông |
 | `tri-can-doan.jpg` | Trĩ Căn Đoạn |
-| `kim-tien-thao.jpg` | Kim Tiền Thảo |
 | `thuoc-ho-tre-em-bo-phoi.jpg` | Thuốc Ho Trẻ Em Bổ Phổi (thuốc nước) |
 | `giai-nhiet-tieu-ban-lo.jpg` | Giải Nhiệt Tiêu Ban Lộ (thuốc nước) |
 | `kien-nhi-to.jpg` | Kiện Nhi Tố (thuốc nước) |
@@ -59,7 +57,7 @@ Sản phẩm nào chưa có ảnh, web tự vẽ hộp Thùng Đỏ mang tên s�
 | `con-xoa-bop-trat-da-thap-khop.jpg` | Cồn Xoa Bóp Trật Đả Thấp Khớp |
 | `doc-hoat-tang-ky.jpg` | Độc Hoạt Tang Ký Sinh |
 
-**Ảnh banner trang chủ (tùy chọn):** đặt một ảnh ngang (ví dụ nhà máy, dược liệu), khoảng 1920×800 px, tên `public/images/banner.jpg`. Ảnh sẽ thay cho tủ thuốc ở đầu trang chủ, phần chữ nằm bên trái trên nền mờ trắng.
+**Banner trang chủ:** ảnh nằm trong `public/images/banner/` (khổ 1280×569 px). Muốn thêm, bớt hoặc đổi thứ tự banner thì sửa `data/banners.json`: mỗi mục gồm đường dẫn ảnh (`image`), mô tả ảnh (`alt`) và trang mở ra khi bấm vào (`link`). Banner tự chuyển sau 6 giây.
 
 Ảnh cho tin tức đặt trong `public/images/tin-tuc/<tên-bài>.jpg`. Tên bài lấy từ trường `slug` trong `data/news.json`.
 
