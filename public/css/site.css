@@ -389,7 +389,6 @@ p { margin: 0 0 var(--space-2); }
 .product__facts .icon { color: var(--red); }
 .order-box { padding: var(--space-3); background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--red); border-radius: var(--radius); display: grid; gap: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, .05); }
 .order-box__title { margin: 0; font-family: var(--font-title); font-weight: 600; font-size: var(--fs-lg); color: var(--heading); }
-.order-box__row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .order-box__note { margin: 0; font-size: var(--fs-sm); color: var(--text-muted); }
 .product__info-blocks { display: grid; gap: var(--space-3); }
 @media (min-width: 900px) { .product__info-blocks:has(.info-block + .info-block) { grid-template-columns: 1fr 1fr; } }
