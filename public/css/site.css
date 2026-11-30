@@ -394,13 +394,6 @@ p { margin: 0 0 var(--space-2); }
 .order-box { padding: var(--space-3); background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--red); border-radius: var(--radius); display: grid; gap: 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, .05); }
 .order-box__title { margin: 0; font-family: var(--font-title); font-weight: 600; font-size: var(--fs-lg); color: var(--heading); }
 .order-box__note { margin: 0; font-size: var(--fs-sm); color: var(--text-muted); }
-.product__info-blocks { display: grid; gap: var(--space-3); }
-@media (min-width: 900px) { .product__info-blocks:has(.info-block + .info-block) { grid-template-columns: 1fr 1fr; } }
-.info-block { padding: var(--space-3) var(--space-4); background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--red); border-radius: var(--radius); }
-.info-block__title { font-size: var(--fs-lg); margin-bottom: var(--space-2); }
-.info-block .prose > *:last-child { margin-bottom: 0; }
-.info-block .prose h3 { font-size: 1.25rem; margin-top: var(--space-2); }
-.info-block .prose h3:first-child { margin-top: 0; }
 .caution { margin-top: var(--space-4); padding: var(--space-2) var(--space-3); border-left: 3px solid var(--gold); background: var(--bg-tint); }
 
 /* Nội dung soạn sẵn từ web cũ */

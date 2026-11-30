@@ -43,22 +43,6 @@
       </div>
     </div>
 
-    <div class="product__info-blocks">
-      <% if (product.audience) { %>
-        <section class="info-block" aria-labelledby="doi-tuong">
-          <h2 class="info-block__title" id="doi-tuong">Đối tượng sử dụng</h2>
-          <div class="prose"><%- product.audience %></div>
-        </section>
-      <% } %>
-      <section class="info-block" aria-labelledby="huong-dan">
-        <h2 class="info-block__title" id="huong-dan">Hướng dẫn sử dụng</h2>
-        <% if (product.usage) { %>
-          <div class="prose"><%- product.usage %></div>
-        <% } else { %>
-          <p>Gọi <a href="<%= contact.tel %>"><%= contact.telLabel %></a> để được hướng dẫn cách dùng phù hợp.</p>
-        <% } %>
-      </section>
-    </div>
     <p class="caution">Đọc kỹ hướng dẫn sử dụng trước khi dùng. Phụ nữ có thai, cho con bú và trẻ nhỏ cần hỏi ý kiến thầy thuốc.</p>
   </div>
 </article>
