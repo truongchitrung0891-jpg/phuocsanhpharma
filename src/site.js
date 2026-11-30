@@ -19,7 +19,7 @@ const productImages = (slug) => {
   const list = [];
   for (let i = 1; i <= 6; i++) {
     const url = imageIfExists(`/images/san-pham/${slug}${i === 1 ? '' : `-${i}`}.jpg`);
-    if (url) list.push(url); else if (i > 1) break;
+    if (url) list.push(asset(url)); else if (i > 1) break; // asset(): thêm ?v= để ảnh thay mới không bị cache cũ
   }
   return list;
 };

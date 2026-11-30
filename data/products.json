@@ -8,7 +8,9 @@
     "concerns": [
       "da-day"
     ],
-    "summary": "Trào ngược dạ dày, ói nôn, ăn không tiêu",
+    "summary": "Đau dạ dày, đau vùng thượng vị, đau nôn, ăn uống khó tiêu, đầy hơi, sình bụng, tiêu chảy do hàn.",
+    "effect": null,
+    "indicationLabel": "Chỉ định",
     "image": "/images/san-pham/thuoc-stomaps-tri-trao-nguoc-da-day.jpg",
     "oldImageUrl": "https://phuocsanhpharma.com/wp-content/uploads/2023/03/STOMAPS-2.jpg",
     "audience": "<p>STOMAPS phù hợp cho:</p>\n<ul><li>Người bị trào ngược dạ dày</li>\n<li>Người viêm dạ dày, đau thượng vị</li>\n<li>Người ăn uống khó tiêu, rối loạn tiêu hóa</li>\n</ul>",
@@ -24,7 +26,9 @@
     "concerns": [
       "ho-phoi"
     ],
-    "summary": "Ho, bổ phế, có đàm",
+    "summary": "Ho khan, ho có đàm, cảm ho, khan tiếng.",
+    "effect": "Thanh phế, dưỡng âm.",
+    "indicationLabel": "Chỉ định",
     "image": "/images/san-pham/bo-phe-tri-ho.jpg",
     "oldImageUrl": "https://phuocsanhpharma.com/wp-content/uploads/2023/03/BO-PHE-TRI-HO.jpg",
     "audience": "<ul><li>Người bị <strong>ho kéo dài, ho mãn tính</strong></li>\n<li>Người thường xuyên <strong>đau họng, khàn tiếng</strong></li>\n<li>Người có hệ hô hấp yếu, dễ bị ảnh hưởng bởi thời tiết</li>\n</ul>",
@@ -41,6 +45,8 @@
       "xoang-mui"
     ],
     "summary": "Viêm xoang, viêm mũi dị ứng, nhức đầu, nghẹt mũi",
+    "effect": null,
+    "indicationLabel": null,
     "image": "/images/san-pham/ty-tien-phuong.jpg",
     "oldImageUrl": "https://phuocsanhpharma.com/wp-content/uploads/2023/03/Ty-tien-phuong-1.jpg",
     "audience": "<ul><li>Người bị: <ul> <li>Viêm xoang</li>\n <li>Viêm mũi dị ứng</li>\n <li>Nghẹt mũi, sổ mũi kéo dài</li>\n <li>Đau đầu do xoang, cảm</li>\n </ul>\n </li>\n</ul>",
@@ -56,7 +62,9 @@
     "concerns": [
       "da-day"
     ],
-    "summary": "Đau bao tử, Ăn không tiêu, Viêm dạ dày",
+    "summary": "Ăn uống khó tiêu, bụng chướng, đau bụng nôn ói, tiêu chảy do hàn.",
+    "effect": "Hành khí chỉ thống, giáng nghịch hóa đàm.",
+    "indicationLabel": "Chỉ định",
     "image": "/images/san-pham/huong-sa-luc-quan.jpg",
     "oldImageUrl": "https://phuocsanhpharma.com/wp-content/uploads/2023/03/huong-sa-luc-quan-1.jpg",
     "audience": "<ul><li>Người bị <strong>đau dạ dày, viêm dạ dày</strong></li>\n<li>Người thường xuyên <strong>đầy bụng, khó tiêu</strong></li>\n<li>Người có thói quen ăn uống thất thường, dễ bị rối loạn tiêu hóa</li>\n</ul>",
@@ -72,7 +80,9 @@
     "concerns": [
       "xoang-mui"
     ],
-    "summary": "Cảm, sổ mũi, đau đầu",
+    "summary": "Ngoại cảm phong hàn và thấp, biểu hiện: sốt, sợ lạnh, đau đầu, không có mồ hôi, thân mình chân tay đau mỏi ê ẩm, miệng đắng, hơi khát.",
+    "effect": null,
+    "indicationLabel": "Chỉ định",
     "image": "/images/san-pham/phuoc-sanh-cam-mao-thong.jpg",
     "oldImageUrl": "https://phuocsanhpharma.com/wp-content/uploads/2023/03/cam-mao.jpg",
     "audience": "",
@@ -88,7 +98,9 @@
     "concerns": [
       "than-tiet-nieu"
     ],
-    "summary": "Bệnh trĩ nội, trĩ ngoại, táo bón",
+    "summary": "Thanh nhiệt ở đại trường cầm máu, sơ phong hạ khí. Thuốc dùng cho các trường hợp trĩ nội, trĩ ngoại, đại tiện ra máu, táo bón, viêm sưng vùng hậu môn đau rát.",
+    "effect": "Lương huyết, chỉ huyết, thanh nhiệt đại tràng.",
+    "indicationLabel": "Chỉ định",
     "image": "/images/san-pham/tri-can-doan.jpg",
     "oldImageUrl": "https://phuocsanhpharma.com/wp-content/uploads/2023/03/TRI-CAN-DOAN.png",
     "audience": "<ul><li>Người bị <strong>trĩ nội, trĩ ngoại</strong></li>\n<li>Người thường xuyên <strong>táo bón, khó đi đại tiện</strong></li>\n<li>Người có dấu hiệu <strong>đau rát, chảy máu khi đi đại tiện</strong></li>\n</ul>",
@@ -105,7 +117,9 @@
       "ho-phoi",
       "tre-em"
     ],
-    "summary": "Trị ho cho trẻ em",
+    "summary": "Các chứng ho gió, ho lâu ngày đờm đặc, mát phổi, cảm ho, khò khè, sổ mũi.",
+    "effect": null,
+    "indicationLabel": "Chỉ định",
     "image": "/images/san-pham/thuoc-ho-tre-em-bo-phoi.jpg",
     "oldImageUrl": "https://phuocsanhpharma.com/wp-content/uploads/2023/03/thuoc-ho-tre-em-1.jpg",
     "audience": "<p>Trẻ em từ <strong>6 tháng tuổi trở lên</strong> gặp các vấn đề:</p>\n<ul><li>Ho khan, ho lâu ngày</li>\n<li>Đờm nhiều, đờm đặc</li>\n<li>Khò khè, sổ mũi</li>\n<li>Viêm phế quản nhẹ</li>\n</ul>",
@@ -121,7 +135,9 @@
     "concerns": [
       "tre-em"
     ],
-    "summary": "Thuốc cho trẻ em từ 6 tháng trở lên",
+    "summary": "Trẻ em nóng, ho, sổ mũi, cảm sốt, phát ban.",
+    "effect": "Sơ phong, thanh nhiệt, giải biểu, chỉ khái.",
+    "indicationLabel": "Chỉ định",
     "image": "/images/san-pham/giai-nhiet-tieu-ban-lo.jpg",
     "oldImageUrl": "https://phuocsanhpharma.com/wp-content/uploads/2023/03/tieu-ban-lo.jpg",
     "audience": "<ul><li>Trẻ em từ <strong>6 tháng tuổi trở lên</strong></li>\n<li>Trẻ bị: <ul> <li>Nóng trong, nổi ban</li>\n <li>Ban đỏ, trái rạ</li>\n <li>Sổ mũi, khó chịu do thời tiết</li>\n </ul>\n </li>\n</ul>",
@@ -137,7 +153,9 @@
     "concerns": [
       "tre-em"
     ],
-    "summary": "Thuốc bổ trẻ em",
+    "summary": "Trẻ em đổ mồ hôi trộm, gầy ốm xanh xao, biếng ăn, khó ngủ.",
+    "effect": "Kiện tỳ ích khí, hòa vị tiêu thực, dưỡng âm.",
+    "indicationLabel": "Chỉ định",
     "image": "/images/san-pham/kien-nhi-to.jpg",
     "oldImageUrl": "https://phuocsanhpharma.com/wp-content/uploads/2023/03/KIEN-NHI-TO-1.jpg",
     "audience": "<ul><li>Trẻ em từ <strong>6 tháng tuổi trở lên</strong></li>\n<li>Trẻ gặp các vấn đề: <ul> <li>Biếng ăn, chậm hấp thu</li>\n <li>Tiêu hóa kém</li>\n <li>Đổ mồ hôi trộm, mồ hôi đầu</li>\n <li>Khó ngủ, ngủ không sâu giấc</li>\n </ul>\n </li>\n</ul>",
@@ -153,7 +171,9 @@
     "concerns": [
       "xuong-khop"
     ],
-    "summary": "Đau mỏi vai gáy, tay chân tê mỏi, đau lưng, mỏi cổ, đau nhức",
+    "summary": "Phong thấp tý, vai gáy tay đau, chân tay tê dại.",
+    "effect": "Ích khí hoạt huyết, khu phong trừ thấp.",
+    "indicationLabel": "Chỉ định",
     "image": "/images/san-pham/phong-thap-vai-gay.jpg",
     "oldImageUrl": "https://phuocsanhpharma.com/wp-content/uploads/2023/03/PHONG-THAP-VAI-GAY.png",
     "audience": "<ul><li>Người bị <strong>đau vai gáy mãn tính</strong></li>\n<li>Người thường xuyên <strong>tê bì tay chân</strong></li>\n<li>Người có dấu hiệu <strong>thoái hóa đốt sống cổ</strong></li>\n<li>Người lớn tuổi bị <strong>đau nhức xương khớp, phong thấp</strong></li>\n<li>Nhân viên văn phòng ngồi lâu, ít vận động</li>\n</ul>",
@@ -169,7 +189,9 @@
     "concerns": [
       "gan-da"
     ],
-    "summary": "Thuốc trị mụn, nóng gan, mụn nhọt, mề đai, phong ngứa",
+    "summary": "Mề đay, phong ngứa, mụn nhọt, táo bón, vàng da, tiểu vàng.",
+    "effect": "Tả thực hỏa ở can đởm, thanh thấp nhiệt.",
+    "indicationLabel": "Chỉ định",
     "image": "/images/san-pham/luong-huyet-tieu-doc-gan.jpg",
     "oldImageUrl": "https://phuocsanhpharma.com/wp-content/uploads/2023/03/tieu-doc-gan.jpg",
     "audience": "",
@@ -185,7 +207,9 @@
     "concerns": [
       "tam-than"
     ],
-    "summary": "Thuốc bổ não, trí nhớ kém, hội hợp, tim đập nhanh, đau nhức đầu",
+    "summary": "Dùng trong các trường hợp tim đập nhanh, đánh trống ngực, hay quên, mất ngủ, ngủ hay mê, táo bón.",
+    "effect": "Bổ tâm an thần.",
+    "indicationLabel": "Chỉ định",
     "image": "/images/san-pham/an-than-bo-tam.jpg",
     "oldImageUrl": "https://phuocsanhpharma.com/wp-content/uploads/2023/03/an-than.jpg",
     "audience": "<p>Người gặp các vấn đề:</p>\n<ul><li>Mất ngủ, ngủ không sâu giấc</li>\n<li>Suy nhược thần kinh</li>\n<li>Hoa mắt, chóng mặt, tiền đình</li>\n<li>Đau đầu, giảm trí nhớ</li>\n<li>Đau mỏi vai gáy</li>\n</ul>",
@@ -202,6 +226,8 @@
       "than-tiet-nieu"
     ],
     "summary": "Thuốc yếu sinh lý, bổ thận, tráng dương, tiểu đêm, đau lưng mỏi gối",
+    "effect": null,
+    "indicationLabel": null,
     "image": "/images/san-pham/trang-duong-kien-than-tinh.jpg",
     "oldImageUrl": "https://phuocsanhpharma.com/wp-content/uploads/2023/03/kien-than-tinh.jpg",
     "audience": "<p>Nam giới gặp các vấn đề:</p>\n<ul><li>Yếu sinh lý, xuất tinh sớm</li>\n<li>Di tinh, mộng tinh</li>\n<li>Tiểu đêm, đau lưng, mỏi gối</li>\n<li>Mất ngủ, cơ thể suy nhược</li>\n</ul>",
@@ -217,7 +243,9 @@
     "concerns": [
       "gan-da"
     ],
-    "summary": "Thuốc trị nám, mụn nhọt, làm trắng da, điều hòa kinh nguyệt",
+    "summary": "Huyết hư, da thâm đen, sắc mặt bệch không đẹp, kinh muộn lượng ít, sắc nhạt, thanh phiền ít ngủ, nóng nảy.",
+    "effect": "Lương huyết, bổ huyết.",
+    "indicationLabel": "Chỉ định",
     "image": "/images/san-pham/duong-nhan-to.jpg",
     "oldImageUrl": "https://phuocsanhpharma.com/wp-content/uploads/2023/03/duong-nhan.jpg",
     "audience": "",
@@ -233,7 +261,9 @@
     "concerns": [
       "tam-than"
     ],
-    "summary": "Bổ khí huyết, dưỡng tâm, hỗ trợ người suy nhược, thiếu máu",
+    "summary": "Hồi hộp, xây xẩm, chóng mặt, mệt mỏi, nằm hay ngồi lâu đứng dậy thấy choáng váng, trong người bứt rứt khó chịu, nóng nảy.",
+    "effect": "Dưỡng tâm, an thần, bổ tâm tỳ, bổ huyết.",
+    "indicationLabel": "Chỉ định",
     "image": "/images/san-pham/sam-quy-bo-tam-huyet.jpg",
     "oldImageUrl": "https://phuocsanhpharma.com/wp-content/uploads/2026/04/BO-TAM-HUYET.jpg",
     "audience": "",
@@ -249,7 +279,9 @@
     "concerns": [
       "gan-da"
     ],
-    "summary": "Thuốc trị mụn, nóng gan, mụn nhọt, mề đai, phong ngứa",
+    "summary": "Mề đay, phong ngứa, mụn nhọt, táo bón, vàng da, tiểu vàng.",
+    "effect": null,
+    "indicationLabel": "Chủ trị",
     "image": "/images/san-pham/luong-huyet-tieu-doc-gan-dang-nuoc.jpg",
     "oldImageUrl": "https://phuocsanhpharma.com/wp-content/uploads/2026/05/tieu-doc-gan-nuoc.png",
     "audience": "",
@@ -265,7 +297,9 @@
     "concerns": [
       "da-day"
     ],
-    "summary": "Đau bao tử, Ăn không tiêu, Viêm dạ dày",
+    "summary": "Thuốc dùng cho các trường hợp ăn uống khó tiêu, bụng chướng, đau bụng nôn ói, tiêu chảy do hàn.",
+    "effect": "Ích khí kiện tỳ, lý khí chỉ thống.",
+    "indicationLabel": "Chỉ định",
     "image": "/images/san-pham/huong-sa-luc-quan-vien-hoan.jpg",
     "oldImageUrl": "https://phuocsanhpharma.com/wp-content/uploads/2026/05/HUONG-SA-LUC-QUAN-VIEN-HOAN.png",
     "audience": "<ul><li>Người bị <strong>đau dạ dày, viêm dạ dày</strong></li>\n<li>Người thường xuyên <strong>đầy bụng, khó tiêu</strong></li>\n<li>Người có thói quen ăn uống thất thường, dễ bị rối loạn tiêu hóa</li>\n</ul>",
@@ -282,6 +316,8 @@
       "xuong-khop"
     ],
     "summary": "Cồn xoa bóp, nhức mỏi, tê tay tê chân",
+    "effect": null,
+    "indicationLabel": null,
     "image": "/images/san-pham/con-xoa-bop-trat-da-thap-khop.jpg",
     "oldImageUrl": "https://phuocsanhpharma.com/wp-content/uploads/2026/05/CON-XOA-BOP.png",
     "audience": "<ul><li>Người bị <strong>đau nhức xương khớp, phong thấp</strong></li>\n<li>Người bị <strong>trật gân, bong gân, chấn thương nhẹ</strong></li>\n<li>Người thường xuyên <strong>tê mỏi tay chân, đau vai gáy</strong></li>\n<li>Người lớn tuổi hoặc người lao động nặng</li>\n</ul>",
@@ -297,7 +333,9 @@
     "concerns": [
       "xuong-khop"
     ],
-    "summary": "Đau nhức xương khớp, thoái hóa khớp, đau mỏi gối",
+    "summary": "Can thận đều hư, phong hàn thấp tý, thắt lưng đầu gối đau nhức, khớp co duỗi khó khăn, đau thần kinh tọa, thoái hóa cột sống.",
+    "effect": null,
+    "indicationLabel": "Chủ trị",
     "image": "/images/san-pham/doc-hoat-tang-ky.jpg",
     "oldImageUrl": "https://phuocsanhpharma.com/wp-content/uploads/2026/05/doc-hoat-ky-sinh-1.png",
     "audience": "<ul><li>Người bị đau nhức xương khớp, phong thấp</li>\n<li>Người bị đau vai gáy, đau lưng</li>\n<li>Người thường xuyên tê mỏi tay chân</li>\n<li>Người lớn tuổi có dấu hiệu thoái hóa xương khớp</li>\n</ul>",

@@ -22,7 +22,14 @@
       <div class="product__info">
         <p class="product__kind"><%= product.categoryName %></p>
         <h1 class="product__name"><%= product.name %></h1>
-        <p class="product__summary"><%= product.summary %></p>
+        <% if (product.indicationLabel) { %>
+          <dl class="uses">
+            <% if (product.effect) { %><div class="uses__row"><dt>Tác dụng</dt><dd><%= product.effect %></dd></div><% } %>
+            <div class="uses__row"><dt><%= product.indicationLabel %></dt><dd><%= product.summary %></dd></div>
+          </dl>
+        <% } else { %>
+          <p class="product__summary"><%= product.summary %></p>
+        <% } %>
         <ul class="product__facts">
           <li><svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg>Bào chế từ dược liệu</li>
           <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Sản xuất tại nhà máy đạt chuẩn GMP-WHO</li>

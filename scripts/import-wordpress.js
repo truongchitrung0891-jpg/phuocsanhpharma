@@ -260,6 +260,26 @@ const NAMES = {
   394: 'Lương Huyết Tiêu Độc Gan', 396: 'Hương Sa Lục Quân', 399: 'Cồn Xoa Bóp Trật Đả Thấp Khớp',
   401: 'Độc Hoạt Tang Ký Sinh',
 };
+// Công dụng chép từ hộp thuốc (ảnh nền trắng, 30/11/2026): tác dụng + chỉ định/chủ trị.
+const INDICATIONS = {
+  85: { label: 'Chỉ định', text: 'Đau dạ dày, đau vùng thượng vị, đau nôn, ăn uống khó tiêu, đầy hơi, sình bụng, tiêu chảy do hàn.' },
+  115: { effect: 'Thanh phế, dưỡng âm.', label: 'Chỉ định', text: 'Ho khan, ho có đàm, cảm ho, khan tiếng.' },
+  123: { effect: 'Hành khí chỉ thống, giáng nghịch hóa đàm.', label: 'Chỉ định', text: 'Ăn uống khó tiêu, bụng chướng, đau bụng nôn ói, tiêu chảy do hàn.' },
+  396: { effect: 'Ích khí kiện tỳ, lý khí chỉ thống.', label: 'Chỉ định', text: 'Thuốc dùng cho các trường hợp ăn uống khó tiêu, bụng chướng, đau bụng nôn ói, tiêu chảy do hàn.' },
+  124: { label: 'Chỉ định', text: 'Ngoại cảm phong hàn và thấp, biểu hiện: sốt, sợ lạnh, đau đầu, không có mồ hôi, thân mình chân tay đau mỏi ê ẩm, miệng đắng, hơi khát.' },
+  127: { effect: 'Lương huyết, chỉ huyết, thanh nhiệt đại tràng.', label: 'Chỉ định', text: 'Thanh nhiệt ở đại trường cầm máu, sơ phong hạ khí. Thuốc dùng cho các trường hợp trĩ nội, trĩ ngoại, đại tiện ra máu, táo bón, viêm sưng vùng hậu môn đau rát.' },
+  132: { label: 'Chỉ định', text: 'Các chứng ho gió, ho lâu ngày đờm đặc, mát phổi, cảm ho, khò khè, sổ mũi.' },
+  134: { effect: 'Sơ phong, thanh nhiệt, giải biểu, chỉ khái.', label: 'Chỉ định', text: 'Trẻ em nóng, ho, sổ mũi, cảm sốt, phát ban.' },
+  137: { effect: 'Kiện tỳ ích khí, hòa vị tiêu thực, dưỡng âm.', label: 'Chỉ định', text: 'Trẻ em đổ mồ hôi trộm, gầy ốm xanh xao, biếng ăn, khó ngủ.' },
+  139: { effect: 'Ích khí hoạt huyết, khu phong trừ thấp.', label: 'Chỉ định', text: 'Phong thấp tý, vai gáy tay đau, chân tay tê dại.' },
+  141: { effect: 'Tả thực hỏa ở can đởm, thanh thấp nhiệt.', label: 'Chỉ định', text: 'Mề đay, phong ngứa, mụn nhọt, táo bón, vàng da, tiểu vàng.' },
+  394: { label: 'Chủ trị', text: 'Mề đay, phong ngứa, mụn nhọt, táo bón, vàng da, tiểu vàng.' },
+  145: { effect: 'Bổ tâm an thần.', label: 'Chỉ định', text: 'Dùng trong các trường hợp tim đập nhanh, đánh trống ngực, hay quên, mất ngủ, ngủ hay mê, táo bón.' },
+  148: { effect: 'Lương huyết, bổ huyết.', label: 'Chỉ định', text: 'Huyết hư, da thâm đen, sắc mặt bệch không đẹp, kinh muộn lượng ít, sắc nhạt, thanh phiền ít ngủ, nóng nảy.' },
+  376: { effect: 'Dưỡng tâm, an thần, bổ tâm tỳ, bổ huyết.', label: 'Chỉ định', text: 'Hồi hộp, xây xẩm, chóng mặt, mệt mỏi, nằm hay ngồi lâu đứng dậy thấy choáng váng, trong người bứt rứt khó chịu, nóng nảy.' },
+  401: { label: 'Chủ trị', text: 'Can thận đều hư, phong hàn thấp tý, thắt lưng đầu gối đau nhức, khớp co duỗi khó khăn, đau thần kinh tọa, thoái hóa cột sống.' },
+};
+
 // Mô tả ngắn cho sản phẩm thiếu "excerpt" trên web cũ.
 const SUMMARY_FALLBACK = { 376: 'Bổ khí huyết, dưỡng tâm, hỗ trợ người suy nhược, thiếu máu' };
 
@@ -294,7 +314,10 @@ const products = posts
       originalTitle: text(p.post_title),
       category: CATEGORY_OVERRIDE[id] || (cat ? cat.slug : null),
       concerns: CONCERNS.filter((c) => c.ids.includes(id)).map((c) => c.slug),
-      summary: sentence(p.post_excerpt) || SUMMARY_FALLBACK[id] || '',
+      // Có công dụng chép từ hộp thì dùng làm mô tả ngắn, chưa có thì lấy mô tả của web cũ.
+      summary: (INDICATIONS[id] && INDICATIONS[id].text) || sentence(p.post_excerpt) || SUMMARY_FALLBACK[id] || '',
+      effect: (INDICATIONS[id] && INDICATIONS[id].effect) || null,
+      indicationLabel: (INDICATIONS[id] && INDICATIONS[id].label) || null,
       image: `/images/san-pham/${p.post_name}.jpg`,
       oldImageUrl: thumb ? thumb.guid : null,
       audience,
