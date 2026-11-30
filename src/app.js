@@ -80,7 +80,7 @@ app.get('/tin-tuc/', (req, res) => {
 });
 
 app.get('/lien-he/', (req, res) => {
-  res.render('contact', { title: 'Liên hệ đặt hàng', description: `Gọi ${site.contact.telLabel}, nhắn Zalo hoặc Messenger để đặt mua sản phẩm Phước Sanh.` });
+  res.render('contact', { title: 'Liên hệ đặt hàng', description: `Gọi ${site.contact.telLabel} để đặt mua sản phẩm Phước Sanh. Địa chỉ: ${site.company.address}.` });
 });
 
 app.get('/sitemap.xml', (req, res) => {
