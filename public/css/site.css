@@ -483,7 +483,6 @@ p { margin: 0 0 var(--space-2); }
   .quick-contact__item--call .icon { color: #fff; }
   .quick-contact__item--call span { font-size: 0; }
   .quick-contact__item--call span::after { content: "Gọi ngay"; font-size: 0.875rem; }
-  .quick-contact__item--map { display: none; }
 }
 /* Màn hình rộng: cột nút tròn ở cạnh trái, nhãn hiện khi rê chuột hoặc dùng bàn phím */
 @media (min-width: 1100px) {
@@ -494,8 +493,6 @@ p { margin: 0 0 var(--space-2); }
   }
   .quick-contact__item .icon { width: 24px; height: 24px; }
   .quick-contact__item--call { background: var(--red); }
-  .quick-contact__item--zalo { background: #0068FF; }
-  .quick-contact__item--fb { background: #1877F2; }
   .quick-contact__item--map { background: var(--gold-text); }
   .quick-contact__item:hover { color: #fff; filter: brightness(1.1); }
   .quick-contact__item span {
