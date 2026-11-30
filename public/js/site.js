@@ -54,6 +54,18 @@
     start();
   }
 
+  // Bộ ảnh trang sản phẩm: bấm ảnh nhỏ để đổi ảnh lớn.
+  var main = document.querySelector('[data-gallery-main] img');
+  var thumbs = Array.prototype.slice.call(document.querySelectorAll('.thumb'));
+  if (main && thumbs.length) {
+    thumbs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        main.src = t.getAttribute('data-src');
+        thumbs.forEach(function (x) { if (x === t) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); });
+      });
+    });
+  }
+
   var grid = document.querySelector('[data-grid]');
   var filters = document.querySelector('[data-filters]');
   if (!grid || !filters) return;

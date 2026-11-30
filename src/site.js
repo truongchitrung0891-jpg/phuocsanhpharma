@@ -14,9 +14,20 @@ const news = read('news.json');
 /** Ảnh có trong public/ thì dùng, chưa có thì giao diện vẽ hộp thuốc minh họa. */
 const imageIfExists = (url) => (url && fs.existsSync(path.join(PUBLIC, url)) ? url : null);
 
+/** Ảnh sản phẩm: <slug>.jpg là ảnh chính, thêm <slug>-2.jpg, <slug>-3.jpg… cho bộ ảnh. */
+const productImages = (slug) => {
+  const list = [];
+  for (let i = 1; i <= 6; i++) {
+    const url = imageIfExists(`/images/san-pham/${slug}${i === 1 ? '' : `-${i}`}.jpg`);
+    if (url) list.push(url); else if (i > 1) break;
+  }
+  return list;
+};
+
 const products = read('products.json').map((p) => ({
   ...p,
-  image: imageIfExists(p.image),
+  images: productImages(p.slug),
+  image: productImages(p.slug)[0] || null,
   categoryName: (categories.find((c) => c.slug === p.category) || {}).name || '',
 }));
 news.forEach((n) => { n.image = imageIfExists(n.image); });

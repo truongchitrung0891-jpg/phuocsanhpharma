@@ -32,7 +32,7 @@ Mở http://localhost:3000. Server tự khởi động lại khi bạn sửa fil
 
 ### Thêm ảnh sản phẩm
 
-Đặt ảnh vào `public/images/san-pham/` với **đúng tên file** bên dưới. Nên dùng ảnh JPG, nền sáng, khổ dọc khoảng 600×720 px, dưới 200 KB.
+Đặt ảnh vào `public/images/san-pham/` với **đúng tên file** bên dưới. Nên dùng ảnh JPG nền trắng, khổ vuông 900×900 px, dưới 200 KB. Ảnh thêm của cùng sản phẩm đặt tên `<tên>-2.jpg`, `<tên>-3.jpg`… (tối đa 6), trang sản phẩm sẽ hiện thành bộ ảnh.
 Sản phẩm nào chưa có ảnh, web tự vẽ hộp Thùng Đỏ mang tên sản phẩm.
 
 | Tên file | Sản phẩm |

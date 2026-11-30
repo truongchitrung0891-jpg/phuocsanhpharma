@@ -9,7 +9,16 @@
     </nav>
 
     <div class="product__top">
-      <div class="product__art"><%- include('partials/product-art', { p: product, eager: true }) %></div>
+      <div class="product__media">
+        <div class="product__art" data-gallery-main><%- include('partials/product-art', { p: product, eager: true }) %></div>
+        <% if (product.images.length > 1) { %>
+          <ul class="thumbs" aria-label="Ảnh khác của <%= product.name %>">
+            <% product.images.forEach((src, i) => { %>
+              <li><button type="button" class="thumb" data-src="<%= src %>" aria-label="Xem ảnh <%= i + 1 %>"<%- i === 0 ? ' aria-current="true"' : '' %>><img src="<%= src %>" alt="" width="900" height="900" loading="lazy"></button></li>
+            <% }) %>
+          </ul>
+        <% } %>
+      </div>
       <div class="product__info">
         <p class="product__kind"><%= product.categoryName %></p>
         <h1 class="product__name"><%= product.name %></h1>
@@ -68,6 +77,6 @@
   brand: { '@type': 'Brand', name: 'Thùng Đỏ' },
   manufacturer: { '@type': 'Organization', name: company.name },
   url: canonical,
-  ...(product.image ? { image: company.siteUrl + product.image } : {}),
+  ...(product.images.length ? { image: product.images.map((src) => company.siteUrl + src) } : {}),
 }).replace(/</g, '\\u003c') %></script>
 <%- include('partials/foot') %>
