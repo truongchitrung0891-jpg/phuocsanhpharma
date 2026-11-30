@@ -274,6 +274,7 @@ const INDICATIONS = {
   139: { effect: 'Ích khí hoạt huyết, khu phong trừ thấp.', label: 'Chỉ định', text: 'Phong thấp tý, vai gáy tay đau, chân tay tê dại.' },
   141: { effect: 'Tả thực hỏa ở can đởm, thanh thấp nhiệt.', label: 'Chỉ định', text: 'Mề đay, phong ngứa, mụn nhọt, táo bón, vàng da, tiểu vàng.' },
   394: { label: 'Chủ trị', text: 'Mề đay, phong ngứa, mụn nhọt, táo bón, vàng da, tiểu vàng.' },
+  146: { effect: 'Kiện tỳ, ích khí bổ thận.', label: 'Chỉ định', text: 'Các trường hợp có biểu hiện thận dương hư như đau lưng, mỏi gối, yếu sinh lý, di tinh, mộng tinh, tiểu nhiều, khí suy, mệt mỏi.' },
   145: { effect: 'Bổ tâm an thần.', label: 'Chỉ định', text: 'Dùng trong các trường hợp tim đập nhanh, đánh trống ngực, hay quên, mất ngủ, ngủ hay mê, táo bón.' },
   148: { effect: 'Lương huyết, bổ huyết.', label: 'Chỉ định', text: 'Huyết hư, da thâm đen, sắc mặt bệch không đẹp, kinh muộn lượng ít, sắc nhạt, thanh phiền ít ngủ, nóng nảy.' },
   376: { effect: 'Dưỡng tâm, an thần, bổ tâm tỳ, bổ huyết.', label: 'Chỉ định', text: 'Hồi hộp, xây xẩm, chóng mặt, mệt mỏi, nằm hay ngồi lâu đứng dậy thấy choáng váng, trong người bứt rứt khó chịu, nóng nảy.' },
