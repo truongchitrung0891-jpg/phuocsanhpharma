@@ -6,7 +6,7 @@
   <div class="slider__track" data-track>
     <% banners.forEach((b, i) => { %>
       <a class="slider__slide" href="<%= b.link %>" aria-roledescription="slide" aria-label="<%= i + 1 %> / <%= banners.length %>">
-        <img src="<%= asset(b.image) %>" alt="<%= b.alt %>" width="1280" height="569"<%- i === 0 ? ' fetchpriority="high"' : ' loading="lazy"' %>>
+        <img src="<%= asset(b.image) %>" alt="<%= b.alt %>" width="2000" height="833"<%- i === 0 ? ' fetchpriority="high"' : ' loading="lazy"' %>>
       </a>
     <% }) %>
   </div>

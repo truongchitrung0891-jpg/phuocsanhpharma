@@ -1,7 +1,12 @@
 [
   {
-    "image": "/images/banner/banner-1.jpg",
-    "alt": "Phước Sanh Pharma GMP-WHO – Chăm sóc sức khỏe, chia sẻ niềm vui. Các sản phẩm thuốc nhãn hiệu Thùng Đỏ.",
-    "link": "/san-pham/"
+    "image": "/images/banner/banner-vien-nang.webp",
+    "alt": "Phước Sanh Pharma – Chăm sóc sức khỏe, chia sẻ niềm vui. Thuốc viên nang cứng từ thảo dược: Stomaps, Hương Sa Lục Quân, Bổ Phế Trị Ho, Trĩ Căn Đoạn, Phong Thấp Vai Gáy, Lương Huyết Tiêu Độc Gan, Cảm Mạo Thông.",
+    "link": "/danh-muc-san-pham/vien-nang/"
+  },
+  {
+    "image": "/images/banner/banner-siro.webp",
+    "alt": "Phước Sanh Pharma, nhà máy đạt chuẩn GMP-WHO – Sản phẩm dạng siro: Kiện Nhi Tố, Bổ Tâm Huyết, Dưỡng Nhan Tố, Thanh Phế Thủy, Thuốc Ho Trẻ Em, Xuân Nữ Dưỡng Huyết, Giải Nhiệt Tiêu Ban Lộ.",
+    "link": "/danh-muc-san-pham/thuoc-nuoc/"
   }
 ]
