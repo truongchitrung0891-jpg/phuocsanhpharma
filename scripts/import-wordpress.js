@@ -12,6 +12,7 @@
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
+const { cleanClaims } = require('./clean-claims');
 
 const file = process.argv[2];
 if (!file) {
@@ -340,10 +341,8 @@ const news = posts
       summary: text(p.post_excerpt) || text(p.post_content).slice(0, 220).replace(/\s\S*$/, '') + '…',
       image: `/images/tin-tuc/${p.post_name}.jpg`,
       oldImageUrl: thumb ? thumb.guid : null,
-      // Bỏ câu "Một trong những nhà máy đầu tiên… tại tỉnh Long An." theo yêu cầu.
-      content: sanitize(p.post_content)
-        .replace(/\s*Một\s+trong\s+những\s+nhà\s+máy\s+đầu\s+tiên[^.<]*\./g, '')
-        .replace(/\s*với\s+mong\s+muốn\s+trở\s+thành\s+một\s+trong\s+những\s+nhà\s+máy\s+đầu\s+tiên[^.<]*/g, ''),
+      // Bỏ câu "nhà máy đầu tiên…" và các khẳng định hiệu quả (xem clean-claims.js).
+      content: cleanClaims(sanitize(p.post_content)),
     };
   });
 
