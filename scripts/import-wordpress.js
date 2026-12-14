@@ -263,6 +263,7 @@ const NAMES = {
 };
 // Công dụng chép từ hộp thuốc (ảnh nền trắng, 30/11/2026): tác dụng + chỉ định/chủ trị.
 const INDICATIONS = {
+  118: { effect: 'Khu phong thanh nhiệt, giải biểu.', label: 'Chỉ định', text: 'Cảm sốt, nhức đầu, nghẹt mũi, viêm mũi do nhiệt.' },
   85: { label: 'Chỉ định', text: 'Đau dạ dày, đau vùng thượng vị, đau nôn, ăn uống khó tiêu, đầy hơi, sình bụng, tiêu chảy do hàn.' },
   115: { effect: 'Thanh phế, dưỡng âm.', label: 'Chỉ định', text: 'Ho khan, ho có đàm, cảm ho, khan tiếng.' },
   123: { effect: 'Hành khí chỉ thống, giáng nghịch hóa đàm.', label: 'Chỉ định', text: 'Ăn uống khó tiêu, bụng chướng, đau bụng nôn ói, tiêu chảy do hàn.' },

@@ -68,7 +68,7 @@ app.get('/san-pham/:slug/', (req, res, next) => {
   if (!product) return next();
   res.render('product', {
     title: `${product.name}${product.category !== 'vien-nang' ? ` (${product.categoryName.toLowerCase()})` : ''}`,
-    description: `${product.name}: ${product.summary}. Sản phẩm của ${site.company.shortName}, nhãn hiệu Thùng Đỏ.`,
+    description: `${product.name}: ${product.summary.replace(/\.+$/, "")}. Sản phẩm của ${site.company.shortName}, nhãn hiệu Thùng Đỏ.`,
     ogImage: product.image,
     product,
     relatedProducts: site.related(product),
