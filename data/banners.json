@@ -1,12 +1,7 @@
 [
   {
-    "image": "/images/banner/banner-vien-nang.webp",
-    "alt": "Phước Sanh Pharma – Chăm sóc sức khỏe, chia sẻ niềm vui. Thuốc viên nang cứng từ thảo dược: Stomaps, Hương Sa Lục Quân, Bổ Phế Trị Ho, Trĩ Căn Đoạn, Phong Thấp Vai Gáy, Lương Huyết Tiêu Độc Gan, Cảm Mạo Thông.",
-    "link": "/danh-muc-san-pham/vien-nang/"
-  },
-  {
-    "image": "/images/banner/banner-siro.webp",
-    "alt": "Phước Sanh Pharma, nhà máy đạt chuẩn GMP-WHO – Sản phẩm dạng siro: Kiện Nhi Tố, Bổ Tâm Huyết, Dưỡng Nhan Tố, Thanh Phế Thủy, Thuốc Ho Trẻ Em, Xuân Nữ Dưỡng Huyết, Giải Nhiệt Tiêu Ban Lộ.",
-    "link": "/danh-muc-san-pham/thuoc-nuoc/"
+    "image": "/images/banner/banner-gioi-thieu.png",
+    "alt": "Phước Sanh Pharma – Thuốc Đông y từ thảo dược Việt Nam. Sứ mệnh: nâng cao giá trị ngành y dược cổ truyền Việt Nam, mang lại lợi ích về sức khỏe cho cộng đồng. Lĩnh vực: sản xuất, phân phối và kinh doanh các loại thuốc đông y làm từ thảo dược. Nhà máy đạt chuẩn GMP-WHO. 272C Ấp 3, xã Đức Hòa, tỉnh Tây Ninh.",
+    "link": "/gioi-thieu/"
   }
 ]
