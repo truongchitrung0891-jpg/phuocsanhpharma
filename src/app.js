@@ -46,7 +46,7 @@ app.get('/gioi-thieu/', (req, res) => {
 app.get('/san-pham/', (req, res) => {
   res.render('products', {
     title: 'Sản phẩm',
-    description: `${site.products.length} sản phẩm thuốc y học cổ truyền nhãn hiệu Thùng Đỏ: viên nang, viên hoàn, thuốc nước.`,
+    description: `${site.products.length} sản phẩm thuốc y học cổ truyền nhãn hiệu Thùng Đỏ: viên nang, viên hoàn, thuốc siro dạng lỏng.`,
     list: site.products,
     activeCategory: null,
   });

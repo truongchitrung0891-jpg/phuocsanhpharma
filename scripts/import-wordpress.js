@@ -245,12 +245,15 @@ const cats = taxonomy
   });
 // Nhóm riêng cho thuốc dùng ngoài (web cũ để chung trong Viên Nang).
 cats.push({ slug: 'thuoc-dung-ngoai', name: 'Thuốc Dùng Ngoài' });
+// Đổi tên nhóm (giữ slug cũ để link cũ vẫn chạy): "Thuốc Nước" → "Thuốc Siro Dạng Lỏng" (18/12/2026).
+const CATEGORY_NAMES = { 'thuoc-nuoc': 'Thuốc Siro Dạng Lỏng' };
+for (const c of cats) if (CATEGORY_NAMES[c.slug]) c.name = CATEGORY_NAMES[c.slug];
 
 // ---------- Sản phẩm ----------
 // Sản phẩm không còn đưa lên website: 112 Rhinips, 131 Kim Tiền Thảo (link cũ chuyển hướng trong src/redirects.js).
 const EXCLUDED = new Set([112, 131]);
-// Sửa danh mục so với web cũ: 399 Cồn Xoa Bóp là thuốc dùng ngoài.
-const CATEGORY_OVERRIDE = { 399: 'thuoc-dung-ngoai' };
+// Sửa danh mục so với web cũ: 399 Cồn Xoa Bóp là thuốc dùng ngoài; 148 Dưỡng Nhan Tố, 376 Sâm Quy Bổ Tâm Huyết là siro.
+const CATEGORY_OVERRIDE = { 399: 'thuoc-dung-ngoai', 148: 'thuoc-nuoc', 376: 'thuoc-nuoc' };
 // Tên ngắn gọn để hiển thị (tên gốc trên WordPress viết hoa lẫn lộn).
 const NAMES = {
   85: 'Stomaps', 115: 'Bổ Phế Trị Ho', 118: 'Tỷ Tiên Phương',

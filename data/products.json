@@ -239,7 +239,7 @@
     "slug": "duong-nhan-to",
     "name": "Dưỡng Nhan Tố",
     "originalTitle": "DƯỠNG NHAN TỐ",
-    "category": "vien-nang",
+    "category": "thuoc-nuoc",
     "concerns": [
       "gan-da"
     ],
@@ -257,7 +257,7 @@
     "slug": "sam-quy-bo-tam-huyet",
     "name": "Sâm Quy Bổ Tâm Huyết",
     "originalTitle": "SÂM QUY BỔ TÂM HUYẾT",
-    "category": "vien-nang",
+    "category": "thuoc-nuoc",
     "concerns": [
       "tam-than"
     ],

@@ -1,6 +1,6 @@
 <%#
   Ảnh sản phẩm. Khi chưa có ảnh thật (public/images/san-pham/<slug>.jpg),
-  vẽ một hộp thuốc Thùng Đỏ (hoặc chai, với thuốc nước) mang tên sản phẩm.
+  vẽ một hộp thuốc Thùng Đỏ (hoặc chai, với thuốc siro dạng lỏng) mang tên sản phẩm.
 %>
 <% if (p.image) { %>
   <img src="<%= p.image %>" alt="<%= p.name %> – <%= p.categoryName %>" width="900" height="900" loading="<%= typeof eager !== 'undefined' && eager ? 'eager' : 'lazy' %>">
